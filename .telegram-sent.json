@@ -898,5 +898,12 @@
     "digits": "99578",
     "model": "pooled-frequency-v1",
     "sample_size": 90
+  },
+  "2026-11-29:BRUNEI": {
+    "sent_at": "2026-11-29T11:15:08.967147+07:00",
+    "message_id": 1153,
+    "digits": "09619",
+    "model": "pooled-frequency-v1",
+    "sample_size": 90
   }
 }
