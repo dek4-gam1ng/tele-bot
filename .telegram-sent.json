@@ -2,7 +2,7 @@
   "META:LIST_ID": 42,
   "META:PROGRESS_ID": 43,
   "META:UPDATE_OFFSET": 801758937,
-  "META:VIP_NEXT": 0,
+  "META:VIP_NEXT": 1,
   "2026-11-22:AUSTRALIA": {
     "sent_at": "2026-11-22T05:45:21.738792+07:00",
     "message_id": 1022,
@@ -966,6 +966,13 @@
     "sent_at": "2026-11-29T18:15:10.001641+07:00",
     "message_id": 1162,
     "digits": "67772",
+    "model": "pooled-frequency-v1",
+    "sample_size": 90
+  },
+  "2026-11-29:TAIWAN": {
+    "sent_at": "2026-11-29T19:45:09.306266+07:00",
+    "message_id": 1163,
+    "digits": "11232",
     "model": "pooled-frequency-v1",
     "sample_size": 90
   }
