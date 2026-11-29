@@ -954,5 +954,12 @@
     "digits": "25976",
     "model": "pooled-frequency-v1",
     "sample_size": 90
+  },
+  "2026-11-29:MAGNUM4D": {
+    "sent_at": "2026-11-29T17:15:09.146469+07:00",
+    "message_id": 1161,
+    "digits": "76082",
+    "model": "pooled-frequency-v1",
+    "sample_size": 90
   }
 }
