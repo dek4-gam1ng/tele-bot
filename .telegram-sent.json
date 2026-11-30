@@ -856,5 +856,12 @@
     "digits": "84697",
     "model": "pooled-frequency-v1",
     "sample_size": 90
+  },
+  "2026-11-30:CHINA": {
+    "sent_at": "2026-11-30T14:30:10.631454+07:00",
+    "message_id": 1174,
+    "digits": "47300",
+    "model": "pooled-frequency-v1",
+    "sample_size": 90
   }
 }
