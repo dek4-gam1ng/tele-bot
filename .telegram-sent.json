@@ -835,5 +835,12 @@
     "digits": "38195",
     "model": "pooled-frequency-v1",
     "sample_size": 90
+  },
+  "2026-11-30:BULLSEYE": {
+    "sent_at": "2026-11-30T11:20:12.293375+07:00",
+    "message_id": 1171,
+    "digits": "04149",
+    "model": "pooled-frequency-v1",
+    "sample_size": 90
   }
 }
