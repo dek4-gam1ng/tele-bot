@@ -856,5 +856,12 @@
     "digits": "34132",
     "model": "pooled-frequency-v1",
     "sample_size": 90
+  },
+  "2026-12-02:TTM 19": {
+    "sent_at": "2026-12-02T18:15:12.037512+07:00",
+    "message_id": 1213,
+    "digits": "55589",
+    "model": "pooled-frequency-v1",
+    "sample_size": 90
   }
 }
