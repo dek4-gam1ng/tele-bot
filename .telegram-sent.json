@@ -891,5 +891,12 @@
     "digits": "61492",
     "model": "pooled-frequency-v1",
     "sample_size": 90
+  },
+  "2026-12-02:TTM 23": {
+    "sent_at": "2026-12-02T22:15:17.442105+07:00",
+    "message_id": 1218,
+    "digits": "04022",
+    "model": "pooled-frequency-v1",
+    "sample_size": 90
   }
 }
