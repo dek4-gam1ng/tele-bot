@@ -835,5 +835,12 @@
     "digits": "69966",
     "model": "pooled-frequency-v1",
     "sample_size": 90
+  },
+  "2026-12-02:JAPAN": {
+    "sent_at": "2026-12-02T16:15:24.660398+07:00",
+    "message_id": 1210,
+    "digits": "07254",
+    "model": "pooled-frequency-v1",
+    "sample_size": 90
   }
 }
