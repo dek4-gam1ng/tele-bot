@@ -863,5 +863,12 @@
     "digits": "55589",
     "model": "pooled-frequency-v1",
     "sample_size": 90
+  },
+  "2026-12-02:PCSO": {
+    "sent_at": "2026-12-02T19:15:24.336718+07:00",
+    "message_id": 1214,
+    "digits": "28068",
+    "model": "pooled-frequency-v1",
+    "sample_size": 90
   }
 }
