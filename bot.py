@@ -74,10 +74,14 @@ def generate_digits(rng=None) -> str:
 def make_message(name: str, now: datetime, vip_url: str, digits: str = None) -> str:
     digits = generate_digits() if digits is None else digits
 
+    bbfs = " * ".join(digits)
+    three_digit = " * ".join((digits[:3], digits[2:]))
+    two_digit = " * ".join((digits[:2], digits[1:3], digits[3:]))
+
     parts = [
         f"🔮 {name} · {now:%d/%m}",
-        f"⚡\n{digits}",
-        f"🎯\n{digits[:4]} · {digits[2:]} · {digits[3:]}",
+        f"⚡BBFS⚡\n{bbfs}",
+        f"🎯\n{three_digit}\n{two_digit}",
         "──────────",
     ]
     if off_today(now.weekday()):
