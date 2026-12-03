@@ -793,5 +793,12 @@
     "digits": "68052",
     "model": "pooled-frequency-v1",
     "sample_size": 90
+  },
+  "2026-12-03:BRUNEI": {
+    "sent_at": "2026-12-03T11:15:20.635813+07:00",
+    "message_id": 1223,
+    "digits": "84483",
+    "model": "pooled-frequency-v1",
+    "sample_size": 90
   }
 }
