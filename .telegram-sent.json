@@ -800,5 +800,12 @@
     "digits": "84483",
     "model": "pooled-frequency-v1",
     "sample_size": 90
+  },
+  "2026-12-03:BULLSEYE": {
+    "sent_at": "2026-12-03T11:20:15.965330+07:00",
+    "message_id": 1224,
+    "digits": "26531",
+    "model": "pooled-frequency-v1",
+    "sample_size": 90
   }
 }
