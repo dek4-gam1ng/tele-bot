@@ -43,8 +43,8 @@ VIP_LINKS = (
 )
 
 
-# Shared historical sample supplied by the user; dates and markets are unknown.
-# Treat each result as a string to preserve leading zeros. No recency weighting.
+# Shared sample for every market. The first 12 archive entries also occur
+# in the November Hong Kong series and are included only once.
 HISTORICAL_RESULTS = """
 7792 6948 9854 1184 8277 4153 5872 1680 1510 3834 4580 0509 7256 7231 4830
 7174 4597 9532 5480 1269 3581 5096 8280 3778 8385 8262 5379 6297 7345 3967
@@ -52,26 +52,17 @@ HISTORICAL_RESULTS = """
 3159 5872 6807 2771 0823 9540 4659 9608 2036 0860 3725 9059 5065 0379 4332
 9298 0040 1401 0076 6140 9348 3462 4146 5162 0752 0096 0841 4207 2055 8129
 7085 4795 4953 6492 6038 9598 6190 9925 8710 3732 0507 0863 9160 0747 9487
+5905 0578 4877 3714 0025 1430 9146 3843 0433 9274 7281 6479 5530 7839 5091
+2045 0528 8981 8127 5370 6395 9765 5072 9583 1079 6187 5091 9007 8214 7617
+9761 2081 8145 9432 5078
 """.split()
-# User-supplied November 2026 results, newest first.
-MARKET_RESULTS = {
-    "HONGKONG": """
-        5905 0578 4877 3714 0025 1430 9146 3843 0433 9274
-        7281 6479 5530 7839 5091 2045 0528 8981 7792 6948
-        9854 1184 8277 4153 5872 1680 1510 3834 4580 0509
-    """.split(),
-    "SYDNEY": """
-        8127 5370 6395 9765 5072 9583 1079 6187 5091 9007
-        8214 7617 9761 2081 8145 9432 5078
-    """.split(),
-}
-MODEL_VERSION = "last-three-frequency-v2"
+MODEL_VERSION = "pooled-last-three-v3"
 DIGITS = "0123456789"
 
 
-def generate_digits(rng=None, *, market=None) -> str:
+def generate_digits(rng=None) -> str:
     """Draw five digits with replacement, weighted by historical 3D endings."""
-    results = MARKET_RESULTS.get(market, HISTORICAL_RESULTS)
+    results = HISTORICAL_RESULTS
     if not results or any(
         len(result) != 4 or any(digit not in DIGITS for digit in result)
         for result in results
@@ -84,7 +75,7 @@ def generate_digits(rng=None, *, market=None) -> str:
 
 
 def make_message(name: str, now: datetime, vip_url: str, digits: str = None) -> str:
-    digits = generate_digits(market=name) if digits is None else digits
+    digits = generate_digits() if digits is None else digits
 
     bbfs = " * ".join(digits)
     three_digit = " * ".join((digits[:3], digits[2:]))
@@ -207,14 +198,14 @@ async def main():
                 print(f"Already sent {key}; skipping.")
                 continue
             vip_index = int(state.get("META:VIP_NEXT", 0)) % len(VIP_LINKS)
-            digits = generate_digits(market=name)
+            digits = generate_digits()
             sent = await bot.send_message(chat_id=chat_id, text=make_message(name, now, VIP_LINKS[vip_index], digits), reply_markup=menu_keyboard(state), link_preview_options=LinkPreviewOptions(is_disabled=True))
             state[key] = {
                 "sent_at": datetime.now(WIB).isoformat(),
                 "message_id": sent.message_id,
                 "digits": digits,
                 "model": MODEL_VERSION,
-                "sample_size": len(MARKET_RESULTS.get(name, HISTORICAL_RESULTS)),
+                "sample_size": len(HISTORICAL_RESULTS),
             }
             if name in VIP_MARKETS:
                 state["META:VIP_NEXT"] = (vip_index + 1) % len(VIP_LINKS)
