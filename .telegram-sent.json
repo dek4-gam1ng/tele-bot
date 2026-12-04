@@ -877,5 +877,12 @@
     "digits": "34075",
     "model": "pooled-last-three-v3",
     "sample_size": 125
+  },
+  "2026-12-04:TTM 23": {
+    "sent_at": "2026-12-04T21:55:10.993895+07:00",
+    "message_id": 1256,
+    "digits": "98934",
+    "model": "pooled-last-three-v3",
+    "sample_size": 125
   }
 }
