@@ -821,5 +821,12 @@
     "digits": "12623",
     "model": "pooled-frequency-v1",
     "sample_size": 90
+  },
+  "2026-12-04:CHINA": {
+    "sent_at": "2026-12-04T14:00:11.603341+07:00",
+    "message_id": 1247,
+    "digits": "82713",
+    "model": "pooled-frequency-v1",
+    "sample_size": 90
   }
 }
