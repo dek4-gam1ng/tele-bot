@@ -2,7 +2,7 @@
   "META:LIST_ID": 42,
   "META:PROGRESS_ID": 43,
   "META:UPDATE_OFFSET": 801758937,
-  "META:VIP_NEXT": 0,
+  "META:VIP_NEXT": 1,
   "2026-11-27:CAMBODIA": {
     "sent_at": "2026-11-27T10:45:12.389402+07:00",
     "message_id": 1120,
@@ -861,6 +861,13 @@
     "sent_at": "2026-12-04T19:20:14.496471+07:00",
     "message_id": 1253,
     "digits": "76757",
+    "model": "pooled-last-three-v3",
+    "sample_size": 125
+  },
+  "2026-12-04:HONGKONG": {
+    "sent_at": "2026-12-04T19:25:13.259810+07:00",
+    "message_id": 1254,
+    "digits": "92049",
     "model": "pooled-last-three-v3",
     "sample_size": 125
   }
