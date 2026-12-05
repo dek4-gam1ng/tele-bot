@@ -849,5 +849,12 @@
     "digits": "07387",
     "model": "pooled-last-three-v3",
     "sample_size": 125
+  },
+  "2026-12-05:MAGNUM4D": {
+    "sent_at": "2026-12-05T16:45:23.710324+07:00",
+    "message_id": 1269,
+    "digits": "08789",
+    "model": "pooled-last-three-v3",
+    "sample_size": 125
   }
 }
