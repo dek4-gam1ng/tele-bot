@@ -863,5 +863,12 @@
     "digits": "12638",
     "model": "pooled-last-three-v3",
     "sample_size": 125
+  },
+  "2026-12-05:PCSO": {
+    "sent_at": "2026-12-05T18:45:10.479655+07:00",
+    "message_id": 1271,
+    "digits": "66857",
+    "model": "pooled-last-three-v3",
+    "sample_size": 125
   }
 }
