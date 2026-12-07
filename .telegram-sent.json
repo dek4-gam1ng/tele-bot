@@ -2,119 +2,7 @@
   "META:LIST_ID": 42,
   "META:PROGRESS_ID": 43,
   "META:UPDATE_OFFSET": 801758937,
-  "META:VIP_NEXT": 1,
-  "2026-11-29:CAMBODIA": {
-    "sent_at": "2026-11-29T10:45:12.530214+07:00",
-    "message_id": 1152,
-    "digits": "99578",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:BRUNEI": {
-    "sent_at": "2026-11-29T11:15:08.967147+07:00",
-    "message_id": 1153,
-    "digits": "09619",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:BULLSEYE": {
-    "sent_at": "2026-11-29T11:20:11.970179+07:00",
-    "message_id": 1154,
-    "digits": "77464",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:TTM 13": {
-    "sent_at": "2026-11-29T12:15:15.904912+07:00",
-    "message_id": 1155,
-    "digits": "66734",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:SYDNEY": {
-    "sent_at": "2026-11-29T12:45:12.758503+07:00",
-    "message_id": 1156,
-    "digits": "59917",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:CHINA": {
-    "sent_at": "2026-11-29T14:30:13.736887+07:00",
-    "message_id": 1157,
-    "digits": "20277",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:TTM 16": {
-    "sent_at": "2026-11-29T15:15:13.468302+07:00",
-    "message_id": 1158,
-    "digits": "51492",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:JAPAN": {
-    "sent_at": "2026-11-29T16:15:14.287358+07:00",
-    "message_id": 1159,
-    "digits": "11279",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:SGP": {
-    "sent_at": "2026-11-29T16:45:11.684609+07:00",
-    "message_id": 1160,
-    "digits": "25976",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:MAGNUM4D": {
-    "sent_at": "2026-11-29T17:15:09.146469+07:00",
-    "message_id": 1161,
-    "digits": "76082",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:TTM 19": {
-    "sent_at": "2026-11-29T18:15:10.001641+07:00",
-    "message_id": 1162,
-    "digits": "67772",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:TAIWAN": {
-    "sent_at": "2026-11-29T19:45:09.306266+07:00",
-    "message_id": 1163,
-    "digits": "11232",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:HONGKONG": {
-    "sent_at": "2026-11-29T19:50:11.717080+07:00",
-    "message_id": 1164,
-    "digits": "04275",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:TTM 22": {
-    "sent_at": "2026-11-29T21:15:14.317133+07:00",
-    "message_id": 1165,
-    "digits": "10923",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:TTM 23": {
-    "sent_at": "2026-11-29T22:15:17.878047+07:00",
-    "message_id": 1166,
-    "digits": "63235",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
-  "2026-11-29:TTM 24": {
-    "sent_at": "2026-11-29T23:15:10.366698+07:00",
-    "message_id": 1167,
-    "digits": "56811",
-    "model": "pooled-frequency-v1",
-    "sample_size": 90
-  },
+  "META:VIP_NEXT": 0,
   "2026-11-30:CAMBODIA": {
     "sent_at": "2026-11-30T10:45:13.556886+07:00",
     "message_id": 1169,
@@ -896,6 +784,13 @@
     "sent_at": "2026-12-06T22:55:12.165665+07:00",
     "message_id": 1293,
     "digits": "25852",
+    "model": "pooled-last-three-v3",
+    "sample_size": 125
+  },
+  "2026-12-07:CAMBODIA": {
+    "sent_at": "2026-12-07T10:25:13.962107+07:00",
+    "message_id": 1294,
+    "digits": "82671",
     "model": "pooled-last-three-v3",
     "sample_size": 125
   }
