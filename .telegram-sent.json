@@ -821,5 +821,12 @@
     "digits": "40889",
     "model": "pooled-last-three-v3",
     "sample_size": 125
+  },
+  "2026-12-10:CHINA": {
+    "sent_at": "2026-12-10T14:05:12.087287+07:00",
+    "message_id": 1352,
+    "digits": "10589",
+    "model": "pooled-last-three-v3",
+    "sample_size": 125
   }
 }
