@@ -835,5 +835,12 @@
     "digits": "88740",
     "model": "pooled-last-three-v3",
     "sample_size": 125
+  },
+  "2026-12-11:JAPAN": {
+    "sent_at": "2026-12-11T15:55:21.647338+07:00",
+    "message_id": 1371,
+    "digits": "13390",
+    "model": "pooled-last-three-v3",
+    "sample_size": 125
   }
 }
