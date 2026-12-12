@@ -793,5 +793,12 @@
     "digits": "97708",
     "model": "pooled-last-three-v3",
     "sample_size": 125
+  },
+  "2026-12-12:BRUNEI": {
+    "sent_at": "2026-12-12T10:50:23.485320+07:00",
+    "message_id": 1380,
+    "digits": "99390",
+    "model": "pooled-last-three-v3",
+    "sample_size": 125
   }
 }
