@@ -56,7 +56,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TELEGRAM_ADMIN_ID: ${{ secrets.TELEGRAM_ADMIN_ID }}
+          HYBRID_ADMIN_CHAT_ID: ${{ secrets.HYBRID_ADMIN_CHAT_ID }}
           REVIEW_ONLY: ${{ github.event_name == 'push' || github.event.schedule == '17 23 * * *' }}
           GH_TOKEN: ${{ github.token }}
           MANUAL_NAME: ${{ inputs.nama }}
@@ -65,7 +65,7 @@ jobs:
       - name: Notify admin of workflow failure
         if: failure()
         env:
-          TELEGRAM_ADMIN_ID: ${{ secrets.TELEGRAM_ADMIN_ID }}
+          HYBRID_ADMIN_CHAT_ID: ${{ secrets.HYBRID_ADMIN_CHAT_ID }}
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           python - <<'PY'

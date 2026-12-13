@@ -4,11 +4,11 @@ import re
 
 
 def private_id():
-    raw = os.getenv("TELEGRAM_ADMIN_ID", "").strip().strip("\ufeff")
+    raw = os.getenv("HYBRID_ADMIN_CHAT_ID", "").strip().strip("\ufeff")
     if not raw:
-        raise RuntimeError("TELEGRAM_ADMIN_ID is empty or unavailable")
+        raise RuntimeError("HYBRID_ADMIN_CHAT_ID is empty or unavailable")
     match = re.fullmatch(
-        r"""(?:(?:your\s*id|user\s*id|telegram_admin_id|id)\s*[:=]\s*)?['"]?\s*([1-9][0-9]{4,15})\s*['"]?""",
+        r"""(?:(?:your\s*id|user\s*id|hybrid_admin_chat_id|id)\s*[:=]\s*)?['"]?\s*([1-9][0-9]{4,15})\s*['"]?""",
         raw, re.I
     )
     if not match:
