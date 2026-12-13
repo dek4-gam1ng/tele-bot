@@ -1,0 +1,24 @@
+name: Check result sources
+on:
+  push:
+    branches: [hybrid-sources]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          from sources import *
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          from concurrent.futures import ThreadPoolExecutor
+          today = datetime.now(ZoneInfo("Asia/Jakarta")).date()
+          with ThreadPoolExecutor(4) as pool:
+              rows = list(pool.map(lambda m: fetch(m, today, []), MARKETS))
+          for name, data in zip(MARKETS, rows):
+              print(name, len(data), sorted(data.items())[-4:])
+          assert all(len(data)>=4 for data in rows)
+          PY
