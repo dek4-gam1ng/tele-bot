@@ -6,7 +6,7 @@ on:
     - cron: '3,13,23,33,43,53 2-16 * * *'
   push:
     branches: [main]
-    paths: ['hybrid.py', 'sources.py']
+    paths: ['hybrid.py', 'sources.py', 'admin_id.py']
   workflow_dispatch:
     inputs:
       nama:
@@ -65,15 +65,15 @@ jobs:
       - name: Notify admin of workflow failure
         if: failure()
         env:
-          ADMIN: ${{ secrets.TELEGRAM_ADMIN_ID }}
+          TELEGRAM_ADMIN_ID: ${{ secrets.TELEGRAM_ADMIN_ID }}
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           python - <<'PY'
           import os, urllib.parse, urllib.request
           env = os.environ
-          assert env["ADMIN"].isdigit()
+          from admin_id import private_id
           link = f"https://github.com/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']}"
-          body = urllib.parse.urlencode({"chat_id": env["ADMIN"], "text": "⚠️ Tele-bot gagal. Cek " + link})
+          body = urllib.parse.urlencode({"chat_id": private_id(), "text": "⚠️ Tele-bot gagal. Cek " + link})
           try:
               urllib.request.urlopen("https://api.telegram.org/bot" + env["TOKEN"] + "/sendMessage",
                                      data=body.encode(), timeout=10).close()

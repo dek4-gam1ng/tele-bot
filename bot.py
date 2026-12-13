@@ -9,6 +9,7 @@ import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta
 
+from admin_id import private_id
 import hybrid
 import sources
 from zoneinfo import ZoneInfo
@@ -164,10 +165,7 @@ def menu_keyboard(state):
 
 
 async def admin(bot, message):
-    admin_id = os.getenv("TELEGRAM_ADMIN_ID", "").strip()
-    if not admin_id.isdecimal() or int(admin_id) <= 0:
-        raise RuntimeError("Check TELEGRAM_ADMIN_ID")
-    await bot.send_message(chat_id=int(admin_id), text=message)
+    await bot.send_message(chat_id=private_id(), text=message)
 
 
 def refresh(cache, name, today, dates):
@@ -278,6 +276,7 @@ async def main():
         if os.getenv("REVIEW_ONLY") == "true":
             await maintain(bot, now, state, sha)
             return
+        alert_failed = False
         cache = state.setdefault("META:results", {})
         for name, planned in due:
             key = f"{planned:%Y-%m-%d}:{name}"
@@ -292,7 +291,12 @@ async def main():
                 if len(inputs) < 4:
                     alert_key = "META:alert:" + name
                     if state.get(alert_key) != key:
-                        await admin(bot, f"⚠️ {key} WIB: hasil belum lengkap. Kiriman ditahan. Cek sumber.")
+                        try:
+                            await admin(bot, f"⚠️ {key} WIB: hasil belum lengkap. Kiriman ditahan. Cek sumber.")
+                        except Exception as exc:
+                            print("Admin alert failed", type(exc).__name__)
+                            alert_failed = True
+                            continue
                         state[alert_key] = key
                         save_state(state, sha)
                         state, sha = read_state()
@@ -317,6 +321,8 @@ async def main():
             state, sha = read_state()
             cache = state.setdefault("META:results", {})
             print(f"Sent {key}.")
+        if alert_failed:
+            raise RuntimeError('Failed to notify admin about unavailable results')
         if not manual and not due:
             if now.hour >= 6 and state.get("META:last_review") != now.date().isoformat():
                 await maintain(bot, now, state, sha)
