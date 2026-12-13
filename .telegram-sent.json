@@ -2,7 +2,7 @@
   "META:LIST_ID": 42,
   "META:PROGRESS_ID": 43,
   "META:UPDATE_OFFSET": 801758937,
-  "META:VIP_NEXT": 1,
+  "META:VIP_NEXT": 0,
   "2026-12-06:CAMBODIA": {
     "sent_at": "2026-12-06T10:25:20.000488+07:00",
     "message_id": 1277,
@@ -2028,6 +2028,19 @@
       "3594",
       "2995",
       "2989"
+    ],
+    "sample_size": 4
+  },
+  "2026-12-13:HONGKONG": {
+    "sent_at": "2026-12-13T19:25:10.524467+07:00",
+    "message_id": 1409,
+    "digits": "01234",
+    "model": "hybrid-four-v1",
+    "inputs": [
+      "7949",
+      "1135",
+      "5086",
+      "7971"
     ],
     "sample_size": 4
   }
