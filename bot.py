@@ -126,13 +126,16 @@ def read_state():
         return {}, None
     contents = base64.b64decode(result["content"]).decode()
     state = json.loads(contents)
-    if state.get("META:taiwan_source") != "itotodata-last4":
-        state.get("META:results", {}).pop("TAIWAN", None)
+    for market in ("TAIWAN", "CAMBODIA", "CHINA"):
+        marker = f"META:{market.lower()}_source"
+        if state.get(marker) == "itotodata-last4":
+            continue
+        state.get("META:results", {}).pop(market, None)
         for key, record in state.items():
-            if key.endswith(":TAIWAN") and isinstance(record, dict):
+            if key.endswith(":" + market) and isinstance(record, dict):
                 record.pop("result", None)
                 record.pop("evaluation", None)
-        state["META:taiwan_source"] = "itotodata-last4"
+        state[marker] = "itotodata-last4"
     for key in list(state):
         date, separator, name = key.partition(":")
         if separator and name in NAME_ALIASES:
@@ -230,7 +233,7 @@ async def maintain(bot, now, state, sha):
         f"2D persis: {sum(x['2d'] for x in scored)}\n"
         f"Tepat 2 dari 3: {sum(x['matched'] == 2 for x in scored)}\n"
         f"Menunggu hasil: {waiting}\n"
-        "Brunei dan Magnum4D belum dinilai. Perubahan rumus perlu persetujuan."
+        "Evaluasi otomatis saat ini mengecualikan Brunei, Japan, dan Magnum4D. Perubahan rumus perlu persetujuan."
     )
     path = f"history/{label}.json"
     archive = {"summary": report, "predictions": entries}
