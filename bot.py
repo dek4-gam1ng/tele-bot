@@ -7,7 +7,10 @@ import os
 import secrets
 import urllib.error
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
+
+import hybrid
+import sources
 from zoneinfo import ZoneInfo
 
 from telegram import Bot, InlineKeyboardButton, InlineKeyboardMarkup, LinkPreviewOptions
@@ -95,11 +98,11 @@ def make_message(name: str, now: datetime, vip_url: str, digits: str = None) -> 
     return "\n\n".join(parts)
 
 
-def github_state(method="GET", payload=None):
+def github_state(method="GET", payload=None, path=STATE_PATH):
     """Read/write persistent sent-state on the default branch."""
     repo = os.environ["GITHUB_REPOSITORY"]
     token = os.environ["GH_TOKEN"]
-    url = f"https://api.github.com/repos/{repo}/contents/{STATE_PATH}"
+    url = f"https://api.github.com/repos/{repo}/contents/{path}"
     data = json.dumps(payload).encode() if payload is not None else None
     request = urllib.request.Request(url, data=data, method=method, headers={
         "Authorization": f"Bearer {token}",
@@ -131,7 +134,7 @@ def read_state():
 
 def save_state(state, sha):
     # Keep only recent days to avoid growing the file forever.
-    cutoff = (datetime.now(WIB).date() - timedelta(days=7)).isoformat()
+    cutoff = (datetime.now(WIB).date() - timedelta(days=35)).isoformat()
     state = {key: value for key, value in state.items() if (key.startswith("META:") or key[:10] >= cutoff)}
     payload = {
         "message": "Record Telegram schedule delivery",
@@ -158,6 +161,86 @@ def menu_keyboard(state):
     return InlineKeyboardMarkup([[
         InlineKeyboardButton("🔮 BUKA LIST PASARAN / PROGRESS", url="https://t.me/theprediksitogelbot/pasaran"),
     ]])
+
+
+async def admin(bot, message):
+    admin_id = os.getenv("TELEGRAM_ADMIN_ID", "").strip()
+    if not admin_id.isdecimal() or int(admin_id) <= 0:
+        raise RuntimeError("Check TELEGRAM_ADMIN_ID")
+    await bot.send_message(chat_id=int(admin_id), text=message)
+
+
+def refresh(cache, name, today, dates):
+    history = cache.setdefault(name, {})
+    if not all(d in history for d in dates):
+        rows = sources.fetch(name, today, dates)
+        history.update(rows)
+    return [history[d] for d in dates if d in history]
+
+
+async def maintain(bot, now, state, sha):
+    today = now.date()
+    cache = state.setdefault("META:results", {})
+    cutoff = (today - timedelta(days=35)).isoformat()
+    pending = []
+    for name in sources.MARKETS:
+        dates = hybrid.previous_dates(name, today, is_off)
+        values = refresh(cache, name, today, dates)
+        if len(values) < 4:
+            pending.append(name)
+        cache[name] = {d: v for d, v in cache[name].items() if d >= cutoff}
+    for key, record in state.items():
+        if key.startswith("META:") or not isinstance(record, dict):
+            continue
+        day, _, name = key.partition(":")
+        if name not in sources.MARKETS or not record.get("digits") or day >= today.isoformat():
+            continue
+        result_day = hybrid.draw_date(name, date.fromisoformat(day)).isoformat()
+        result = cache[name].get(result_day)
+        if result:
+            record["result"] = result
+            record["evaluation"] = hybrid.score(record["digits"], result)
+    state["META:last_review"] = today.isoformat()
+    if pending and state.get("META:review_alert") != today.isoformat():
+        await admin(bot, "⚠️ Data belum lengkap, akan dicek ulang sebelum pengiriman: " + ", ".join(pending))
+        state["META:review_alert"] = today.isoformat()
+    save_state(state, sha)
+    state, sha = read_state()
+
+    # Archive each completed prediction week. Rebuild while results are pending.
+    end = today - timedelta(days=today.weekday())
+    start = end - timedelta(days=7)
+    label = start.isoformat()
+    entries = {k: v for k, v in state.items()
+               if label <= k[:10] < end.isoformat() and isinstance(v, dict)}
+    if not entries:
+        return
+    scored = [v["evaluation"] for v in entries.values() if "evaluation" in v]
+    waiting = sum(k.partition(":")[2] in sources.MARKETS and "evaluation" not in v
+                  for k, v in entries.items())
+    report = (
+        f"📊 {start:%d/%m} – {end-timedelta(days=1):%d/%m/%Y} WIB\n"
+        f"Prediksi terkirim: {len(entries)} | Dinilai: {len(scored)}\n"
+        f"3D acak: {sum(x['3d'] for x in scored)}\n"
+        f"2D persis: {sum(x['2d'] for x in scored)}\n"
+        f"Tepat 2 dari 3: {sum(x['matched'] == 2 for x in scored)}\n"
+        f"Menunggu hasil: {waiting}\n"
+        "Brunei dan Magnum4D belum dinilai. Perubahan rumus perlu persetujuan."
+    )
+    path = f"history/{label}.json"
+    archive = {"summary": report, "predictions": entries}
+    old = github_state(path=path)
+    if not old or json.loads(base64.b64decode(old["content"])) != archive:
+        payload = {"message": f"Archive Telegram week {label}",
+                   "content": base64.b64encode(json.dumps(archive, ensure_ascii=False,
+                                                          indent=2).encode()).decode()}
+        if old:
+            payload["sha"] = old["sha"]
+        github_state("PUT", payload, path=path)
+    if state.get("META:weekly") != label and (not waiting or today > end):
+        await admin(bot, report)
+        state["META:weekly"] = label
+        save_state(state, sha)
 
 
 async def main():
@@ -192,27 +275,60 @@ async def main():
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     chat_id = os.environ["TELEGRAM_CHAT_ID"]
     async with Bot(token=token) as bot:
+        if os.getenv("REVIEW_ONLY") == "true":
+            await maintain(bot, now, state, sha)
+            return
+        cache = state.setdefault("META:results", {})
         for name, planned in due:
             key = f"{planned:%Y-%m-%d}:{name}"
             if key in state:
                 print(f"Already sent {key}; skipping.")
                 continue
             vip_index = int(state.get("META:VIP_NEXT", 0)) % len(VIP_LINKS)
-            digits = generate_digits()
+            inputs = []
+            if name in sources.MARKETS:
+                dates = hybrid.previous_dates(name, planned.date(), is_off)
+                inputs = refresh(cache, name, now.date(), dates)
+                if len(inputs) < 4:
+                    alert_key = "META:alert:" + name
+                    if state.get(alert_key) != key:
+                        await admin(bot, f"⚠️ {key} WIB: hasil belum lengkap. Kiriman ditahan. Cek sumber.")
+                        state[alert_key] = key
+                        save_state(state, sha)
+                        state, sha = read_state()
+                        cache = state.setdefault("META:results", {})
+                    continue
+                digits = hybrid.generate(inputs)
+            else:
+                digits = generate_digits()
             sent = await bot.send_message(chat_id=chat_id, text=make_message(name, now, VIP_LINKS[vip_index], digits), reply_markup=menu_keyboard(state), link_preview_options=LinkPreviewOptions(is_disabled=True))
             state[key] = {
                 "sent_at": datetime.now(WIB).isoformat(),
                 "message_id": sent.message_id,
                 "digits": digits,
-                "model": MODEL_VERSION,
-                "sample_size": len(HISTORICAL_RESULTS),
+                "model": hybrid.VERSION if inputs else MODEL_VERSION,
+                "inputs": inputs,
+                "sample_size": len(inputs) or len(HISTORICAL_RESULTS),
             }
             if name in VIP_MARKETS:
                 state["META:VIP_NEXT"] = (vip_index + 1) % len(VIP_LINKS)
             save_state(state, sha)
             # Reload the new SHA before recording the next delivery.
             state, sha = read_state()
+            cache = state.setdefault("META:results", {})
             print(f"Sent {key}.")
+        if not manual and not due:
+            if now.hour >= 6 and state.get("META:last_review") != now.date().isoformat():
+                await maintain(bot, now, state, sha)
+                return
+            for h, m, name in TIMES:
+                minutes = (now.replace(hour=h, minute=m, second=0, microsecond=0) - now).total_seconds()/60
+                if name in sources.MARKETS and 0 < minutes <= 30 and not is_off(name, now.weekday()):
+                    dates = hybrid.previous_dates(name, now.date(), is_off)
+                    if not all(d in cache.get(name, {}) for d in dates):
+                        refresh(cache, name, now.date(), dates)
+                        save_state(state, sha)
+                        return
 
 if __name__ == "__main__":
     asyncio.run(main())

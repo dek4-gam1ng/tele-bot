@@ -1,6 +1,12 @@
 name: Prediksi Telegram
 
 on:
+  schedule:
+    - cron: '17 23 * * *'
+    - cron: '3,13,23,33,43,53 2-16 * * *'
+  push:
+    branches: [main]
+    paths: ['hybrid.py', 'sources.py']
   workflow_dispatch:
     inputs:
       nama:
@@ -46,10 +52,31 @@ jobs:
           python-version: '3.12'
           cache: 'pip'
       - run: pip install -r requirements.txt
-      - name: Kirim ke Telegram
+      - name: Process predictions or daily review
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_ADMIN_ID: ${{ secrets.TELEGRAM_ADMIN_ID }}
+          REVIEW_ONLY: ${{ github.event_name == 'push' || github.event.schedule == '17 23 * * *' }}
           GH_TOKEN: ${{ github.token }}
           MANUAL_NAME: ${{ inputs.nama }}
         run: python bot.py
+
+      - name: Notify admin of workflow failure
+        if: failure()
+        env:
+          ADMIN: ${{ secrets.TELEGRAM_ADMIN_ID }}
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os, urllib.parse, urllib.request
+          env = os.environ
+          assert env["ADMIN"].isdigit()
+          link = f"https://github.com/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']}"
+          body = urllib.parse.urlencode({"chat_id": env["ADMIN"], "text": "⚠️ Tele-bot gagal. Cek " + link})
+          try:
+              urllib.request.urlopen("https://api.telegram.org/bot" + env["TOKEN"] + "/sendMessage",
+                                     data=body.encode(), timeout=10).close()
+          except Exception:
+              raise SystemExit("Admin notification failed") from None
+          PY
