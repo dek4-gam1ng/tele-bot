@@ -1,5 +1,5 @@
 {
-  "summary": "📊 30/11 – 06/12/2026 WIB\nPrediksi terkirim: 16 | Dinilai: 14\n3D acak: 1\n2D persis: 0\nTepat 2 dari 3: 0\nMenunggu hasil: 0\nBrunei dan Magnum4D belum dinilai. Perubahan rumus perlu persetujuan.",
+  "summary": "📊 30/11 – 06/12/2026 WIB\nPrediksi terkirim: 16 | Dinilai: 14\n3D acak: 1\n2D persis: 0\nTepat 2 dari 3: 1\nMenunggu hasil: 0\nEvaluasi otomatis saat ini mengecualikan Brunei, Japan, dan Magnum4D. Perubahan rumus perlu persetujuan.",
   "predictions": {
     "2026-12-06:CAMBODIA": {
       "sent_at": "2026-12-06T10:25:20.000488+07:00",
@@ -7,9 +7,9 @@
       "digits": "81743",
       "model": "pooled-last-three-v3",
       "sample_size": 125,
-      "result": "3928",
+      "result": "8256",
       "evaluation": {
-        "matched": 1,
+        "matched": 0,
         "3d": false,
         "2d": false
       }
@@ -66,9 +66,9 @@
       "digits": "37288",
       "model": "pooled-last-three-v3",
       "sample_size": 125,
-      "result": "3197",
+      "result": "7326",
       "evaluation": {
-        "matched": 1,
+        "matched": 2,
         "3d": false,
         "2d": false
       }
