@@ -126,6 +126,13 @@ def read_state():
         return {}, None
     contents = base64.b64decode(result["content"]).decode()
     state = json.loads(contents)
+    if state.get("META:taiwan_source") != "itotodata-last4":
+        state.get("META:results", {}).pop("TAIWAN", None)
+        for key, record in state.items():
+            if key.endswith(":TAIWAN") and isinstance(record, dict):
+                record.pop("result", None)
+                record.pop("evaluation", None)
+        state["META:taiwan_source"] = "itotodata-last4"
     for key in list(state):
         date, separator, name = key.partition(":")
         if separator and name in NAME_ALIASES:

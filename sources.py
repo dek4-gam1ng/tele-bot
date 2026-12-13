@@ -5,9 +5,9 @@ import re
 import urllib.request
 
 SLUGS = dict(CAMBODIA="khm", SYDNEY="sdy", CHINA="chn", JAPAN="jpn",
-             TAIWAN="twn", HONGKONG="hk", SGP="sgp")
+             HONGKONG="hk", SGP="sgp")
 SLUGS.update({f"TTM {h}": f"toto-macau-{h % 24:02}" for h in (13,16,19,22,23,24)})
-MARKETS = [*SLUGS, "PCSO", "BULLSEYE"]
+MARKETS = [*SLUGS, "TAIWAN", "PCSO", "BULLSEYE"]
 MONTHS = "jan feb mar apr mei jun jul agu sep okt nov des".split()
 MACAU = ["TTM 24", "TTM 13", "TTM 16", "TTM 19", "TTM 22", "TTM 23"]
 
@@ -65,7 +65,7 @@ def parse(html, kind, market, today):
                 raw = row[2 + MACAU.index(market)] if kind == "macau" else row[2]
         except (ValueError, IndexError):
             continue
-        size = 6 if market == "BULLSEYE" else 4
+        size = {"BULLSEYE": 6, "TAIWAN": 8}.get(market, 4)
         if (0 <= (today-when).days <= 35 and len(raw) == size
                 and raw.isascii() and raw.isdigit()):
             results.setdefault(when.isoformat(), raw[-4:])
@@ -76,6 +76,8 @@ def endpoints(name):
     base = "https://angkanetofficial.com/data-pengeluaran/"
     if name == "BULLSEYE":
         return [("angkanet", base+"nz-bullseye/")]
+    if name == "TAIWAN":
+        return [("itotodata", "https://itotodata.com/keluaran-toto-taiwan/")]
     if name == "PCSO":
         return [("pcso", "https://itotodata.com/keluaran-toto-pcso/")]
     slug = SLUGS[name]
