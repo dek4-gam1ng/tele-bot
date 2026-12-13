@@ -2001,5 +2001,18 @@
   },
   "META:taiwan_source": "itotodata-last4",
   "META:cambodia_source": "itotodata-last4",
-  "META:china_source": "itotodata-last4"
+  "META:china_source": "itotodata-last4",
+  "2026-12-13:TTM 22": {
+    "sent_at": "2026-12-13T20:55:12.997205+07:00",
+    "message_id": 1411,
+    "digits": "25147",
+    "model": "hybrid-four-v2",
+    "inputs": [
+      "8823",
+      "2748",
+      "6380",
+      "0009"
+    ],
+    "sample_size": 4
+  }
 }
