@@ -4,7 +4,7 @@ from datetime import timedelta
 import secrets
 
 DIGITS = "0123456789"
-VERSION = "hybrid-four-v1"
+VERSION = "hybrid-four-v2"
 
 
 def draw_date(name, day):
@@ -42,7 +42,9 @@ def generate(results, rng=None):
         pool = [d for d in seen if d not in picks and d != repeat] or seen
         picks.append(max(pool, key=counts.get))
     picks.append(repeat)
-    return "".join(sorted(picks))
+    # On revisions, check digit multiplicity and both ascending and descending 2D pairs.
+    rng.shuffle(picks)
+    return "".join(picks)
 
 
 def score(bbfs, result):
