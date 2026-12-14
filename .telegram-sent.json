@@ -2130,5 +2130,18 @@
     "model": "pooled-last-three-v3",
     "inputs": [],
     "sample_size": 125
+  },
+  "2026-12-14:BULLSEYE": {
+    "sent_at": "2026-12-14T10:55:21.082363+07:00",
+    "message_id": 1418,
+    "digits": "38642",
+    "model": "hybrid-four-v2",
+    "inputs": [
+      "3596",
+      "6217",
+      "1699",
+      "0750"
+    ],
+    "sample_size": 4
   }
 }
