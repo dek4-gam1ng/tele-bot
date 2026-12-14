@@ -1,5 +1,5 @@
 {
-  "summary": "📊 07/12 – 13/12/2026 WIB\nPrediksi terkirim: 112 | Dinilai: 100\n3D acak: 2\n2D persis: 1\nTepat 2 dari 3: 28\nMenunggu hasil: 1\nEvaluasi otomatis saat ini mengecualikan Brunei, Japan, dan Magnum4D. Perubahan rumus perlu persetujuan.",
+  "summary": "📊 07/12 – 13/12/2026 WIB\nPrediksi terkirim: 112 | Dinilai: 101\n3D acak: 2\n2D persis: 1\nTepat 2 dari 3: 28\nMenunggu hasil: 0\nEvaluasi otomatis saat ini mengecualikan Brunei, Japan, dan Magnum4D. Perubahan rumus perlu persetujuan.",
   "predictions": {
     "2026-12-07:CAMBODIA": {
       "sent_at": "2026-12-07T10:25:13.962107+07:00",
@@ -1358,7 +1358,13 @@
       ],
       "sample_size": 4,
       "replaces": 1409,
-      "manual_reshuffle": true
+      "manual_reshuffle": true,
+      "result": "1756",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
     },
     "2026-12-13:TTM 22": {
       "sent_at": "2026-12-13T20:55:12.997205+07:00",
