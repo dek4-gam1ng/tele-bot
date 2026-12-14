@@ -1634,7 +1634,8 @@
       "2026-11-12": "7792",
       "2026-11-11": "6948",
       "2026-11-10": "9854",
-      "2026-11-09": "1184"
+      "2026-11-09": "1184",
+      "2026-12-13": "1756"
     },
     "SGP": {
       "2026-12-12": "5310",
@@ -2047,7 +2048,13 @@
     ],
     "sample_size": 4,
     "replaces": 1409,
-    "manual_reshuffle": true
+    "manual_reshuffle": true,
+    "result": "1756",
+    "evaluation": {
+      "matched": 0,
+      "3d": false,
+      "2d": false
+    }
   },
   "META:taiwan_source": "itotodata-last4",
   "META:cambodia_source": "itotodata-last4",
