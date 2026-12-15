@@ -2481,5 +2481,13 @@
       "0139"
     ],
     "sample_size": 4
+  },
+  "2026-12-15:JAPAN": {
+    "sent_at": "2026-12-15T15:55:11.812136+07:00",
+    "message_id": 1442,
+    "digits": "70274",
+    "model": "pooled-last-three-v3",
+    "inputs": [],
+    "sample_size": 125
   }
 }
