@@ -2338,7 +2338,13 @@
       "1135",
       "5086"
     ],
-    "sample_size": 4
+    "sample_size": 4,
+    "result": "5540",
+    "evaluation": {
+      "matched": 2,
+      "3d": false,
+      "2d": true
+    }
   },
   "2026-12-14:TTM 22": {
     "sent_at": "2026-12-14T20:55:16.497661+07:00",
