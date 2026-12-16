@@ -2776,5 +2776,13 @@
       "7803"
     ],
     "sample_size": 4
+  },
+  "2026-12-16:MAGNUM4D": {
+    "sent_at": "2026-12-16T16:45:14.233847+07:00",
+    "message_id": 1461,
+    "digits": "47848",
+    "model": "pooled-last-three-v3",
+    "inputs": [],
+    "sample_size": 125
   }
 }
