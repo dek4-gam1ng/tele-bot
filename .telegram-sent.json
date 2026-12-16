@@ -2,7 +2,7 @@
   "META:LIST_ID": 42,
   "META:PROGRESS_ID": 43,
   "META:UPDATE_OFFSET": 801758937,
-  "META:VIP_NEXT": 1,
+  "META:VIP_NEXT": 0,
   "2026-12-06:CAMBODIA": {
     "sent_at": "2026-12-06T10:25:20.000488+07:00",
     "message_id": 1277,
@@ -2763,5 +2763,18 @@
     "model": "pooled-last-three-v3",
     "inputs": [],
     "sample_size": 125
+  },
+  "2026-12-16:SGP": {
+    "sent_at": "2026-12-16T16:00:14.034415+07:00",
+    "message_id": 1460,
+    "digits": "12457",
+    "model": "hybrid-four-v2",
+    "inputs": [
+      "6336",
+      "7787",
+      "5310",
+      "7803"
+    ],
+    "sample_size": 4
   }
 }
