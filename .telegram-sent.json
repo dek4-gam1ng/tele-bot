@@ -2969,5 +2969,13 @@
       "2690"
     ],
     "sample_size": 4
+  },
+  "2026-12-17:BRUNEI": {
+    "sent_at": "2026-12-17T10:50:13.004759+07:00",
+    "message_id": 1470,
+    "digits": "21194",
+    "model": "pooled-last-three-v3",
+    "inputs": [],
+    "sample_size": 125
   }
 }
