@@ -3255,5 +3255,13 @@
       "6086"
     ],
     "sample_size": 4
+  },
+  "2026-12-18:BRUNEI": {
+    "sent_at": "2026-12-18T10:50:12.767534+07:00",
+    "message_id": 1487,
+    "digits": "14016",
+    "model": "pooled-last-three-v3",
+    "inputs": [],
+    "sample_size": 125
   }
 }
