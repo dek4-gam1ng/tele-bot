@@ -3336,5 +3336,18 @@
     "model": "pooled-last-three-v3",
     "inputs": [],
     "sample_size": 125
+  },
+  "2026-12-18:TTM 19": {
+    "sent_at": "2026-12-18T17:55:27.736179+07:00",
+    "message_id": 1498,
+    "digits": "85439",
+    "model": "hybrid-four-v2",
+    "inputs": [
+      "7529",
+      "0849",
+      "0776",
+      "9621"
+    ],
+    "sample_size": 4
   }
 }
