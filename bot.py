@@ -20,7 +20,6 @@ WIB = ZoneInfo("Asia/Jakarta")
 # Local WIB hours and minutes, in posting order.
 TIMES = [
     (10, 25, "CAMBODIA"),
-    (10, 50, "BRUNEI"),
     (10, 55, "BULLSEYE"),
     (11, 55, "TTM 13"),
     (12, 25, "SYDNEY"),
@@ -28,7 +27,6 @@ TIMES = [
     (14, 55, "TTM 16"),
     (15, 55, "JAPAN"),
     (16, 0, "SGP"),
-    (16, 45, "MAGNUM4D"),
     (17, 55, "TTM 19"),
     (18, 45, "PCSO"),
     (19, 20, "TAIWAN"),
@@ -160,8 +158,7 @@ def save_state(state, sha):
 
 def is_off(name, day):
     return ((name == "PCSO" and day == 6) or
-            (name == "SGP" and day in (1, 4)) or
-            (name == "MAGNUM4D" and day not in (2, 5, 6)))
+            (name == "SGP" and day in (1, 4)))
 
 
 def off_today(day):

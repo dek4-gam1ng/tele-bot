@@ -17,7 +17,6 @@ on:
         options:
           - 'AUTO'
           - 'CAMBODIA'
-          - 'BRUNEI'
           - 'BULLSEYE'
           - 'TTM 13'
           - 'SYDNEY'
@@ -25,7 +24,6 @@ on:
           - 'TTM 16'
           - 'JAPAN'
           - 'SGP'
-          - 'MAGNUM4D'
           - 'TTM 19'
           - 'PCSO'
           - 'TAIWAN'
