@@ -3873,5 +3873,13 @@
       "0064"
     ],
     "sample_size": 4
+  },
+  "2026-12-20:JAPAN": {
+    "sent_at": "2026-12-20T15:55:24.925336+07:00",
+    "message_id": 1534,
+    "digits": "75610",
+    "model": "pooled-last-three-v3",
+    "inputs": [],
+    "sample_size": 125
   }
 }
