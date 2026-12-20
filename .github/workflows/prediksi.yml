@@ -59,22 +59,3 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MANUAL_NAME: ${{ inputs.nama }}
         run: python bot.py
-
-      - name: Notify admin of workflow failure
-        if: failure()
-        env:
-          HYBRID_ADMIN_CHAT_ID: ${{ secrets.HYBRID_ADMIN_CHAT_ID }}
-          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        run: |
-          python - <<'PY'
-          import os, urllib.parse, urllib.request
-          env = os.environ
-          from admin_id import private_id
-          link = f"https://github.com/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']}"
-          body = urllib.parse.urlencode({"chat_id": private_id(), "text": "⚠️ Tele-bot gagal. Cek " + link})
-          try:
-              urllib.request.urlopen("https://api.telegram.org/bot" + env["TOKEN"] + "/sendMessage",
-                                     data=body.encode(), timeout=10).close()
-          except Exception:
-              raise SystemExit("Admin notification failed") from None
-          PY
