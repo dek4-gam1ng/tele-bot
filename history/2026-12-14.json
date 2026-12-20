@@ -1,0 +1,1916 @@
+{
+  "summary": "📊 Rekap Mingguan | 14/12–20/12/2026 WIB\n\nPrediksi terkirim: 109\nSudah dinilai: 94\n\n3D acak: 4\n2D persis: 3\nTepat 2 dari 3: 32\n\nHasil undian belum terbaca: 1\nDi luar evaluasi otomatis: 14\n\nRincian angka yang cocok\n\n3D acak\n14/12 PCSO | 06972 → 7092 | Kena 092\n15/12 TTM 13 | 38701 → 0038 | Kena 038\n18/12 HONGKONG | 23149 → 4391 | Kena 391\n20/12 TTM 16 | 85731 → 2317 | Kena 317\n\n2D persis\n14/12 HONGKONG | 37240 → 5540 | Kena 40\n15/12 TTM 13 | 38701 → 0038 | Kena 38\n18/12 CAMBODIA | 96543 → 8843 | Kena 43\n\nTepat 2 dari 3\n14/12 BULLSEYE | 38642 → 9184 | Cocok 84 dari 184, kurang 1\n14/12 CHINA | 50749 → 5875 | Cocok 75 dari 875, kurang 8\n14/12 HONGKONG | 37240 → 5540 | Cocok 40 dari 540, kurang 5\n14/12 TTM 13 | 05798 → 1783 | Cocok 78 dari 783, kurang 3\n14/12 TTM 16 | 62517 → 5695 | Cocok 65 dari 695, kurang 9\n14/12 TTM 19 | 54632 → 9621 | Cocok 62 dari 621, kurang 1\n15/12 CAMBODIA | 40281 → 1721 | Cocok 21 dari 721, kurang 7\n15/12 CHINA | 81749 → 0413 | Cocok 41 dari 413, kurang 3\n15/12 PCSO | 62814 → 9644 | Cocok 64 dari 644, kurang 4\n15/12 SYDNEY | 45831 → 6850 | Cocok 85 dari 850, kurang 0\n15/12 TAIWAN | 08153 → 5057 | Cocok 05 dari 057, kurang 7\n15/12 TTM 22 | 51692 → 7299 | Cocok 29 dari 299, kurang 9\n15/12 TTM 24 | 98520 → 8510 | Cocok 50 dari 510, kurang 1\n16/12 PCSO | 79184 → 5876 | Cocok 87 dari 876, kurang 6\n16/12 TAIWAN | 17982 → 4191 | Cocok 19 dari 191, kurang 1\n16/12 TTM 19 | 85926 → 0849 | Cocok 89 dari 849, kurang 4\n17/12 CHINA | 32960 → 6956 | Cocok 96 dari 956, kurang 5\n17/12 PCSO | 51368 → 1415 | Cocok 15 dari 415, kurang 4\n17/12 TTM 16 | 24519 → 9240 | Cocok 24 dari 240, kurang 0\n17/12 TTM 19 | 18205 → 7529 | Cocok 52 dari 529, kurang 9\n17/12 TTM 24 | 05481 → 8057 | Cocok 05 dari 057, kurang 7\n18/12 CAMBODIA | 96543 → 8843 | Cocok 43 dari 843, kurang 8\n18/12 CHINA | 32974 → 0204 | Cocok 24 dari 204, kurang 0\n18/12 SYDNEY | 42097 → 2769 | Cocok 79 dari 769, kurang 6\n18/12 TAIWAN | 98204 → 8324 | Cocok 24 dari 324, kurang 3\n18/12 TTM 13 | 26491 → 7634 | Cocok 64 dari 634, kurang 3\n18/12 TTM 24 | 37692 → 7394 | Cocok 39 dari 394, kurang 4\n19/12 BULLSEYE | 65930 → 3508 | Cocok 50 dari 508, kurang 8\n19/12 TTM 16 | 72513 → 7932 | Cocok 32 dari 932, kurang 9\n20/12 SYDNEY | 53219 → 5191 | Cocok 19 dari 191, kurang 1\n20/12 TAIWAN | 86405 → 8814 | Cocok 84 dari 814, kurang 1\n20/12 TTM 22 | 13028 → 4883 | Cocok 83 dari 883, kurang 8",
+  "predictions": {
+    "2026-12-14:CAMBODIA": {
+      "sent_at": "2026-12-14T10:25:15.919658+07:00",
+      "message_id": 1415,
+      "digits": "92451",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "2690",
+        "9507",
+        "0739",
+        "8608"
+      ],
+      "sample_size": 4,
+      "result": "6086",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-14:BRUNEI": {
+      "sent_at": "2026-12-14T10:50:13.654248+07:00",
+      "message_id": 1416,
+      "digits": "71145",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-14:BULLSEYE": {
+      "sent_at": "2026-12-14T10:55:21.082363+07:00",
+      "message_id": 1418,
+      "digits": "38642",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "3596",
+        "6217",
+        "1699",
+        "0750"
+      ],
+      "sample_size": 4,
+      "result": "9184",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-14:TTM 13": {
+      "sent_at": "2026-12-14T11:55:12.639238+07:00",
+      "message_id": 1419,
+      "digits": "05798",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "9062",
+        "0034",
+        "5620",
+        "4326"
+      ],
+      "sample_size": 4,
+      "result": "1783",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-14:SYDNEY": {
+      "sent_at": "2026-12-14T12:25:11.069216+07:00",
+      "message_id": 1420,
+      "digits": "89234",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7798",
+        "4960",
+        "0672",
+        "1957"
+      ],
+      "sample_size": 4,
+      "result": "0180",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-14:CHINA": {
+      "sent_at": "2026-12-14T14:00:13.496366+07:00",
+      "message_id": 1421,
+      "digits": "50749",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "8046",
+        "7303",
+        "2062",
+        "8136"
+      ],
+      "sample_size": 4,
+      "result": "5875",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-14:TTM 16": {
+      "sent_at": "2026-12-14T14:55:14.176812+07:00",
+      "message_id": 1422,
+      "digits": "62517",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "6358",
+        "9906",
+        "0139",
+        "8990"
+      ],
+      "sample_size": 4,
+      "result": "5695",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-14:JAPAN": {
+      "sent_at": "2026-12-14T15:55:14.412054+07:00",
+      "message_id": 1423,
+      "digits": "71904",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-14:SGP": {
+      "sent_at": "2026-12-14T16:00:13.938200+07:00",
+      "message_id": 1424,
+      "digits": "91542",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7787",
+        "5310",
+        "7803",
+        "6172"
+      ],
+      "sample_size": 4,
+      "result": "6336",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-14:TTM 19": {
+      "sent_at": "2026-12-14T17:55:20.415024+07:00",
+      "message_id": 1425,
+      "digits": "54632",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "3463",
+        "6601",
+        "0117",
+        "7997"
+      ],
+      "sample_size": 4,
+      "result": "9621",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-14:PCSO": {
+      "sent_at": "2026-12-14T18:45:15.413223+07:00",
+      "message_id": 1426,
+      "digits": "06972",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "9026",
+        "3535",
+        "1778",
+        "4780"
+      ],
+      "sample_size": 4,
+      "result": "7092",
+      "evaluation": {
+        "matched": 3,
+        "3d": true,
+        "2d": false
+      }
+    },
+    "2026-12-14:TAIWAN": {
+      "sent_at": "2026-12-14T19:20:17.947473+07:00",
+      "message_id": 1427,
+      "digits": "87025",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "0973",
+        "8664",
+        "3979",
+        "3763"
+      ],
+      "sample_size": 4,
+      "result": "6437",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-14:HONGKONG": {
+      "sent_at": "2026-12-14T19:25:12.645268+07:00",
+      "message_id": 1428,
+      "digits": "37240",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "1756",
+        "7949",
+        "1135",
+        "5086"
+      ],
+      "sample_size": 4,
+      "result": "5540",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": true
+      }
+    },
+    "2026-12-14:TTM 22": {
+      "sent_at": "2026-12-14T20:55:16.497661+07:00",
+      "message_id": 1429,
+      "digits": "45681",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "8072",
+        "8823",
+        "2748",
+        "6380"
+      ],
+      "sample_size": 4,
+      "result": "9250",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-14:TTM 23": {
+      "sent_at": "2026-12-14T21:55:12.543746+07:00",
+      "message_id": 1430,
+      "digits": "07215",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7252",
+        "1882",
+        "9688",
+        "9364"
+      ],
+      "sample_size": 4,
+      "result": "6956",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-14:TTM 24": {
+      "sent_at": "2026-12-14T22:55:11.663319+07:00",
+      "message_id": 1431,
+      "digits": "89512",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "3962",
+        "4475",
+        "3624",
+        "9733"
+      ],
+      "sample_size": 4,
+      "result": "7444",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-15:CAMBODIA": {
+      "sent_at": "2026-12-15T10:25:12.050663+07:00",
+      "message_id": 1435,
+      "digits": "40281",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "6086",
+        "2690",
+        "9507",
+        "0739"
+      ],
+      "sample_size": 4,
+      "result": "1721",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-15:BRUNEI": {
+      "sent_at": "2026-12-15T10:50:13.960489+07:00",
+      "message_id": 1436,
+      "digits": "29613",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-15:BULLSEYE": {
+      "sent_at": "2026-12-15T10:55:14.833907+07:00",
+      "message_id": 1437,
+      "digits": "84095",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "9184",
+        "3596",
+        "6217",
+        "1699"
+      ],
+      "sample_size": 4,
+      "result": "4771",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-15:TTM 13": {
+      "sent_at": "2026-12-15T11:55:12.784511+07:00",
+      "message_id": 1438,
+      "digits": "38701",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "1783",
+        "9062",
+        "0034",
+        "5620"
+      ],
+      "sample_size": 4,
+      "result": "0038",
+      "evaluation": {
+        "matched": 3,
+        "3d": true,
+        "2d": true
+      }
+    },
+    "2026-12-15:SYDNEY": {
+      "sent_at": "2026-12-15T12:25:14.190512+07:00",
+      "message_id": 1439,
+      "digits": "45831",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "0180",
+        "7798",
+        "4960",
+        "0672"
+      ],
+      "sample_size": 4,
+      "result": "6850",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-15:CHINA": {
+      "sent_at": "2026-12-15T14:00:20.707676+07:00",
+      "message_id": 1440,
+      "digits": "81749",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "5875",
+        "8046",
+        "7303",
+        "2062"
+      ],
+      "sample_size": 4,
+      "result": "0413",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-15:TTM 16": {
+      "sent_at": "2026-12-15T14:55:10.477986+07:00",
+      "message_id": 1441,
+      "digits": "12864",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "5695",
+        "6358",
+        "9906",
+        "0139"
+      ],
+      "sample_size": 4,
+      "result": "7788",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-15:JAPAN": {
+      "sent_at": "2026-12-15T15:55:11.812136+07:00",
+      "message_id": 1442,
+      "digits": "70274",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-15:TTM 19": {
+      "sent_at": "2026-12-15T17:55:12.782933+07:00",
+      "message_id": 1443,
+      "digits": "59826",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "9621",
+        "3463",
+        "6601",
+        "0117"
+      ],
+      "sample_size": 4,
+      "result": "0776",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-15:PCSO": {
+      "sent_at": "2026-12-15T18:45:18.988903+07:00",
+      "message_id": 1446,
+      "digits": "62814",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7092",
+        "9026",
+        "3535",
+        "1778"
+      ],
+      "sample_size": 4,
+      "result": "9644",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-15:TAIWAN": {
+      "sent_at": "2026-12-15T19:20:16.296222+07:00",
+      "message_id": 1447,
+      "digits": "08153",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "6437",
+        "0973",
+        "8664",
+        "3979"
+      ],
+      "sample_size": 4,
+      "result": "5057",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-15:HONGKONG": {
+      "sent_at": "2026-12-15T19:25:11.627314+07:00",
+      "message_id": 1448,
+      "digits": "26580",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "5540",
+        "1756",
+        "7949",
+        "1135"
+      ],
+      "sample_size": 4,
+      "result": "0743",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-15:TTM 22": {
+      "sent_at": "2026-12-15T20:55:14.639348+07:00",
+      "message_id": 1449,
+      "digits": "51692",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "9250",
+        "8072",
+        "8823",
+        "2748"
+      ],
+      "sample_size": 4,
+      "result": "7299",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-15:TTM 23": {
+      "sent_at": "2026-12-15T21:55:26.108041+07:00",
+      "message_id": 1450,
+      "digits": "50417",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "6956",
+        "7252",
+        "1882",
+        "9688"
+      ],
+      "sample_size": 4,
+      "result": "0319",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-15:TTM 24": {
+      "sent_at": "2026-12-15T22:55:16.570340+07:00",
+      "message_id": 1451,
+      "digits": "98520",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7444",
+        "3962",
+        "4475",
+        "3624"
+      ],
+      "sample_size": 4,
+      "result": "8510",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:CAMBODIA": {
+      "sent_at": "2026-12-16T10:25:22.694840+07:00",
+      "message_id": 1452,
+      "digits": "34758",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "1721",
+        "6086",
+        "2690",
+        "9507"
+      ],
+      "sample_size": 4,
+      "result": "7616",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:BRUNEI": {
+      "sent_at": "2026-12-16T10:50:25.409050+07:00",
+      "message_id": 1453,
+      "digits": "45280",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-16:BULLSEYE": {
+      "sent_at": "2026-12-16T10:55:16.702162+07:00",
+      "message_id": 1454,
+      "digits": "45803",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "4771",
+        "9184",
+        "3596",
+        "6217"
+      ],
+      "sample_size": 4,
+      "result": "4142",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:TTM 13": {
+      "sent_at": "2026-12-16T11:55:13.884804+07:00",
+      "message_id": 1455,
+      "digits": "57391",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "0038",
+        "1783",
+        "9062",
+        "0034"
+      ],
+      "sample_size": 4,
+      "result": "3236",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:SYDNEY": {
+      "sent_at": "2026-12-16T12:25:09.242499+07:00",
+      "message_id": 1456,
+      "digits": "20315",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "6850",
+        "0180",
+        "7798",
+        "4960"
+      ],
+      "sample_size": 4,
+      "result": "8384",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:CHINA": {
+      "sent_at": "2026-12-16T14:00:13.138490+07:00",
+      "message_id": 1457,
+      "digits": "32961",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "0413",
+        "5875",
+        "8046",
+        "7303"
+      ],
+      "sample_size": 4,
+      "result": "8710",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:TTM 16": {
+      "sent_at": "2026-12-16T14:55:10.511400+07:00",
+      "message_id": 1458,
+      "digits": "35120",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7788",
+        "5695",
+        "6358",
+        "9906"
+      ],
+      "sample_size": 4,
+      "result": "0064",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:JAPAN": {
+      "sent_at": "2026-12-16T15:55:13.161066+07:00",
+      "message_id": 1459,
+      "digits": "75844",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-16:SGP": {
+      "sent_at": "2026-12-16T16:00:14.034415+07:00",
+      "message_id": 1460,
+      "digits": "12457",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "6336",
+        "7787",
+        "5310",
+        "7803"
+      ],
+      "sample_size": 4,
+      "result": "9970",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:MAGNUM4D": {
+      "sent_at": "2026-12-16T16:45:14.233847+07:00",
+      "message_id": 1461,
+      "digits": "47848",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-16:TTM 19": {
+      "sent_at": "2026-12-16T17:55:18.528034+07:00",
+      "message_id": 1462,
+      "digits": "85926",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "0776",
+        "9621",
+        "3463",
+        "6601"
+      ],
+      "sample_size": 4,
+      "result": "0849",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:PCSO": {
+      "sent_at": "2026-12-16T18:45:15.868810+07:00",
+      "message_id": 1463,
+      "digits": "79184",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "9644",
+        "7092",
+        "9026",
+        "3535"
+      ],
+      "sample_size": 4,
+      "result": "5876",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:TAIWAN": {
+      "sent_at": "2026-12-16T19:20:40.013003+07:00",
+      "message_id": 1464,
+      "digits": "17982",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "5057",
+        "6437",
+        "0973",
+        "8664"
+      ],
+      "sample_size": 4,
+      "result": "4191",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:HONGKONG": {
+      "sent_at": "2026-12-16T19:25:14.075526+07:00",
+      "message_id": 1465,
+      "digits": "14238",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "0743",
+        "5540",
+        "1756",
+        "7949"
+      ],
+      "sample_size": 4,
+      "result": "6695",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:TTM 22": {
+      "sent_at": "2026-12-16T20:55:13.188564+07:00",
+      "message_id": 1466,
+      "digits": "64523",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7299",
+        "9250",
+        "8072",
+        "8823"
+      ],
+      "sample_size": 4,
+      "result": "0447",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:TTM 23": {
+      "sent_at": "2026-12-16T21:55:14.423351+07:00",
+      "message_id": 1467,
+      "digits": "04973",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "0319",
+        "6956",
+        "7252",
+        "1882"
+      ],
+      "sample_size": 4,
+      "result": "4221",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-16:TTM 24": {
+      "sent_at": "2026-12-16T22:55:24.973514+07:00",
+      "message_id": 1468,
+      "digits": "78041",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "8510",
+        "7444",
+        "3962",
+        "4475"
+      ],
+      "sample_size": 4,
+      "result": "2931",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:CAMBODIA": {
+      "sent_at": "2026-12-17T10:25:37.802151+07:00",
+      "message_id": 1469,
+      "digits": "93875",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7616",
+        "1721",
+        "6086",
+        "2690"
+      ],
+      "sample_size": 4,
+      "result": "4156",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:BRUNEI": {
+      "sent_at": "2026-12-17T10:50:13.004759+07:00",
+      "message_id": 1470,
+      "digits": "21194",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-17:BULLSEYE": {
+      "sent_at": "2026-12-17T10:55:21.089440+07:00",
+      "message_id": 1471,
+      "digits": "10852",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "4142",
+        "4771",
+        "9184",
+        "3596"
+      ],
+      "sample_size": 4,
+      "result": "8959",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:TTM 13": {
+      "sent_at": "2026-12-17T11:55:12.990624+07:00",
+      "message_id": 1472,
+      "digits": "41735",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "3236",
+        "0038",
+        "1783",
+        "9062"
+      ],
+      "sample_size": 4,
+      "result": "6660",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:SYDNEY": {
+      "sent_at": "2026-12-17T12:25:21.930255+07:00",
+      "message_id": 1473,
+      "digits": "28453",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "8384",
+        "6850",
+        "0180",
+        "7798"
+      ],
+      "sample_size": 4,
+      "result": "2067",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:CHINA": {
+      "sent_at": "2026-12-17T14:00:25.899354+07:00",
+      "message_id": 1474,
+      "digits": "32960",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "8710",
+        "0413",
+        "5875",
+        "8046"
+      ],
+      "sample_size": 4,
+      "result": "6956",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:TTM 16": {
+      "sent_at": "2026-12-17T14:55:19.829553+07:00",
+      "message_id": 1475,
+      "digits": "24519",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "0064",
+        "7788",
+        "5695",
+        "6358"
+      ],
+      "sample_size": 4,
+      "result": "9240",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:JAPAN": {
+      "sent_at": "2026-12-17T15:55:12.016644+07:00",
+      "message_id": 1476,
+      "digits": "08053",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-17:SGP": {
+      "sent_at": "2026-12-17T16:00:13.736828+07:00",
+      "message_id": 1477,
+      "digits": "01824",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "9970",
+        "6336",
+        "7787",
+        "5310"
+      ],
+      "sample_size": 4,
+      "result": "3060",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:TTM 19": {
+      "sent_at": "2026-12-17T17:55:11.299241+07:00",
+      "message_id": 1478,
+      "digits": "18205",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "0849",
+        "0776",
+        "9621",
+        "3463"
+      ],
+      "sample_size": 4,
+      "result": "7529",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:PCSO": {
+      "sent_at": "2026-12-17T18:45:14.595850+07:00",
+      "message_id": 1479,
+      "digits": "51368",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "5876",
+        "9644",
+        "7092",
+        "9026"
+      ],
+      "sample_size": 4,
+      "result": "1415",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:TAIWAN": {
+      "sent_at": "2026-12-17T19:20:13.059690+07:00",
+      "message_id": 1480,
+      "digits": "86012",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "4191",
+        "5057",
+        "6437",
+        "0973"
+      ],
+      "sample_size": 4,
+      "result": "3437",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:HONGKONG": {
+      "sent_at": "2026-12-17T19:25:18.518494+07:00",
+      "message_id": 1481,
+      "digits": "39287",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "6695",
+        "0743",
+        "5540",
+        "1756"
+      ],
+      "sample_size": 4,
+      "result": "8148",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:TTM 22": {
+      "sent_at": "2026-12-17T20:55:22.551657+07:00",
+      "message_id": 1482,
+      "digits": "51738",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "0447",
+        "7299",
+        "9250",
+        "8072"
+      ],
+      "sample_size": 4,
+      "result": "5694",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:TTM 23": {
+      "sent_at": "2026-12-17T21:55:36.335045+07:00",
+      "message_id": 1483,
+      "digits": "10483",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "4221",
+        "0319",
+        "6956",
+        "7252"
+      ],
+      "sample_size": 4,
+      "result": "6115",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-17:TTM 24": {
+      "sent_at": "2026-12-17T22:55:24.367712+07:00",
+      "message_id": 1484,
+      "digits": "05481",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "2931",
+        "8510",
+        "7444",
+        "3962"
+      ],
+      "sample_size": 4,
+      "result": "8057",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-18:CAMBODIA": {
+      "sent_at": "2026-12-18T10:25:09.256410+07:00",
+      "message_id": 1486,
+      "digits": "96543",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "4156",
+        "7616",
+        "1721",
+        "6086"
+      ],
+      "sample_size": 4,
+      "result": "8843",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": true
+      }
+    },
+    "2026-12-18:BRUNEI": {
+      "sent_at": "2026-12-18T10:50:12.767534+07:00",
+      "message_id": 1487,
+      "digits": "14016",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-18:BULLSEYE": {
+      "sent_at": "2026-12-18T10:55:09.219690+07:00",
+      "message_id": 1488,
+      "digits": "02586",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "8959",
+        "4142",
+        "4771",
+        "9184"
+      ],
+      "sample_size": 4,
+      "result": "4691",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-18:TTM 13": {
+      "sent_at": "2026-12-18T11:55:12.063723+07:00",
+      "message_id": 1489,
+      "digits": "26491",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "6660",
+        "3236",
+        "0038",
+        "1783"
+      ],
+      "sample_size": 4,
+      "result": "7634",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-18:SYDNEY": {
+      "sent_at": "2026-12-18T12:25:18.061570+07:00",
+      "message_id": 1490,
+      "digits": "42097",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "2067",
+        "8384",
+        "6850",
+        "0180"
+      ],
+      "sample_size": 4,
+      "result": "2769",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-18:CHINA": {
+      "sent_at": "2026-12-18T14:00:37.399316+07:00",
+      "message_id": 1491,
+      "digits": "32974",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "6956",
+        "8710",
+        "0413",
+        "5875"
+      ],
+      "sample_size": 4,
+      "result": "0204",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-18:TTM 16": {
+      "sent_at": "2026-12-18T14:55:31.080010+07:00",
+      "message_id": 1495,
+      "digits": "13029",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "9240",
+        "0064",
+        "7788",
+        "5695"
+      ],
+      "sample_size": 4,
+      "result": "6587",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-18:JAPAN": {
+      "sent_at": "2026-12-18T15:55:20.722839+07:00",
+      "message_id": 1496,
+      "digits": "00876",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-18:TTM 19": {
+      "sent_at": "2026-12-18T17:55:27.736179+07:00",
+      "message_id": 1498,
+      "digits": "85439",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7529",
+        "0849",
+        "0776",
+        "9621"
+      ],
+      "sample_size": 4,
+      "result": "7787",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-18:PCSO": {
+      "sent_at": "2026-12-18T18:45:21.131549+07:00",
+      "message_id": 1499,
+      "digits": "52083",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "1415",
+        "5876",
+        "9644",
+        "7092"
+      ],
+      "sample_size": 4,
+      "result": "5906",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-18:TAIWAN": {
+      "sent_at": "2026-12-18T19:20:15.208985+07:00",
+      "message_id": 1500,
+      "digits": "98204",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "3437",
+        "4191",
+        "5057",
+        "6437"
+      ],
+      "sample_size": 4,
+      "result": "8324",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-18:HONGKONG": {
+      "sent_at": "2026-12-18T19:25:16.734071+07:00",
+      "message_id": 1501,
+      "digits": "23149",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "8148",
+        "6695",
+        "0743",
+        "5540"
+      ],
+      "sample_size": 4,
+      "result": "4391",
+      "evaluation": {
+        "matched": 3,
+        "3d": true,
+        "2d": false
+      }
+    },
+    "2026-12-18:TTM 22": {
+      "sent_at": "2026-12-18T20:55:11.015199+07:00",
+      "message_id": 1502,
+      "digits": "46358",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "5694",
+        "0447",
+        "7299",
+        "9250"
+      ],
+      "sample_size": 4,
+      "result": "9932",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-18:TTM 23": {
+      "sent_at": "2026-12-18T21:55:30.412872+07:00",
+      "message_id": 1503,
+      "digits": "41087",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "6115",
+        "4221",
+        "0319",
+        "6956"
+      ],
+      "sample_size": 4,
+      "result": "3954",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-18:TTM 24": {
+      "sent_at": "2026-12-18T22:55:15.196931+07:00",
+      "message_id": 1504,
+      "digits": "37692",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "8057",
+        "2931",
+        "8510",
+        "7444"
+      ],
+      "sample_size": 4,
+      "result": "7394",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:CAMBODIA": {
+      "sent_at": "2026-12-19T10:25:17.109142+07:00",
+      "message_id": 1509,
+      "digits": "54309",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "8843",
+        "4156",
+        "7616",
+        "1721"
+      ],
+      "sample_size": 4,
+      "result": "4561",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:BRUNEI": {
+      "sent_at": "2026-12-19T10:50:37.282105+07:00",
+      "message_id": 1510,
+      "digits": "27378",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-19:BULLSEYE": {
+      "sent_at": "2026-12-19T10:55:17.653742+07:00",
+      "message_id": 1511,
+      "digits": "65930",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "4691",
+        "8959",
+        "4142",
+        "4771"
+      ],
+      "sample_size": 4,
+      "result": "3508",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:TTM 13": {
+      "sent_at": "2026-12-19T11:55:25.256674+07:00",
+      "message_id": 1512,
+      "digits": "49675",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7634",
+        "6660",
+        "3236",
+        "0038"
+      ],
+      "sample_size": 4,
+      "result": "4083",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:SYDNEY": {
+      "sent_at": "2026-12-19T12:25:17.505472+07:00",
+      "message_id": 1513,
+      "digits": "31649",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "2769",
+        "2067",
+        "8384",
+        "6850"
+      ],
+      "sample_size": 4,
+      "result": "4082",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:CHINA": {
+      "sent_at": "2026-12-19T14:00:21.360804+07:00",
+      "message_id": 1515,
+      "digits": "91025",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "0204",
+        "6956",
+        "8710",
+        "0413"
+      ],
+      "sample_size": 4,
+      "result": "6679",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:TTM 16": {
+      "sent_at": "2026-12-19T14:55:15.852009+07:00",
+      "message_id": 1516,
+      "digits": "72513",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "6587",
+        "9240",
+        "0064",
+        "7788"
+      ],
+      "sample_size": 4,
+      "result": "7932",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:JAPAN": {
+      "sent_at": "2026-12-19T15:55:17.015604+07:00",
+      "message_id": 1517,
+      "digits": "33077",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-19:SGP": {
+      "sent_at": "2026-12-19T16:00:20.069838+07:00",
+      "message_id": 1518,
+      "digits": "50928",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "3060",
+        "9970",
+        "6336",
+        "7787"
+      ],
+      "sample_size": 4,
+      "result": "6324",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:TTM 19": {
+      "sent_at": "2026-12-19T17:55:18.615917+07:00",
+      "message_id": 1520,
+      "digits": "57231",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7787",
+        "7529",
+        "0849",
+        "0776"
+      ],
+      "sample_size": 4,
+      "result": "3010",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:PCSO": {
+      "sent_at": "2026-12-19T18:45:37.897710+07:00",
+      "message_id": 1521,
+      "digits": "28053",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "5906",
+        "1415",
+        "5876",
+        "9644"
+      ],
+      "sample_size": 4,
+      "result": "8721",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:TAIWAN": {
+      "sent_at": "2026-12-19T19:20:17.554748+07:00",
+      "message_id": 1522,
+      "digits": "93682",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "8324",
+        "3437",
+        "4191",
+        "5057"
+      ],
+      "sample_size": 4,
+      "result": "7067",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:HONGKONG": {
+      "sent_at": "2026-12-19T19:25:12.920520+07:00",
+      "message_id": 1523,
+      "digits": "27045",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "4391",
+        "8148",
+        "6695",
+        "0743"
+      ],
+      "sample_size": 4,
+      "result": "8486",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:TTM 22": {
+      "sent_at": "2026-12-19T20:55:34.033244+07:00",
+      "message_id": 1524,
+      "digits": "59318",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "9932",
+        "5694",
+        "0447",
+        "7299"
+      ],
+      "sample_size": 4,
+      "result": "1055",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:TTM 23": {
+      "sent_at": "2026-12-19T21:55:32.016049+07:00",
+      "message_id": 1525,
+      "digits": "65807",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "3954",
+        "6115",
+        "4221",
+        "0319"
+      ],
+      "sample_size": 4,
+      "result": "0828",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-19:TTM 24": {
+      "sent_at": "2026-12-19T22:55:18.716735+07:00",
+      "message_id": 1526,
+      "digits": "69742",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7394",
+        "8057",
+        "2931",
+        "8510"
+      ],
+      "sample_size": 4,
+      "result": "1203",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-20:CAMBODIA": {
+      "sent_at": "2026-12-20T10:25:17.828579+07:00",
+      "message_id": 1527,
+      "digits": "23794",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "4561",
+        "8843",
+        "4156",
+        "7616"
+      ],
+      "sample_size": 4,
+      "result": "9654",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-20:BULLSEYE": {
+      "sent_at": "2026-12-20T10:55:21.753563+07:00",
+      "message_id": 1528,
+      "digits": "30657",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "3508",
+        "4691",
+        "8959",
+        "4142"
+      ],
+      "sample_size": 4,
+      "result": "9299",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-20:TTM 13": {
+      "sent_at": "2026-12-20T11:55:37.658805+07:00",
+      "message_id": 1529,
+      "digits": "35978",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "4083",
+        "7634",
+        "6660",
+        "3236"
+      ],
+      "sample_size": 4,
+      "result": "4682",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-20:SYDNEY": {
+      "sent_at": "2026-12-20T12:25:13.873081+07:00",
+      "message_id": 1530,
+      "digits": "53219",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "4082",
+        "2769",
+        "2067",
+        "8384"
+      ],
+      "sample_size": 4,
+      "result": "5191",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-20:CHINA": {
+      "sent_at": "2026-12-20T14:00:19.897734+07:00",
+      "message_id": 1531,
+      "digits": "53492",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "6679",
+        "0204",
+        "6956",
+        "8710"
+      ],
+      "sample_size": 4,
+      "result": "5684",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-20:TTM 16": {
+      "sent_at": "2026-12-20T14:55:15.494565+07:00",
+      "message_id": 1533,
+      "digits": "85731",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7932",
+        "6587",
+        "9240",
+        "0064"
+      ],
+      "sample_size": 4,
+      "result": "2317",
+      "evaluation": {
+        "matched": 3,
+        "3d": true,
+        "2d": false
+      }
+    },
+    "2026-12-20:JAPAN": {
+      "sent_at": "2026-12-20T15:55:24.925336+07:00",
+      "message_id": 1534,
+      "digits": "75610",
+      "model": "pooled-last-three-v3",
+      "inputs": [],
+      "sample_size": 125
+    },
+    "2026-12-20:SGP": {
+      "sent_at": "2026-12-20T16:00:15.730829+07:00",
+      "message_id": 1535,
+      "digits": "23548",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "6324",
+        "3060",
+        "9970",
+        "6336"
+      ],
+      "sample_size": 4,
+      "result": "0707",
+      "evaluation": {
+        "matched": 0,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-20:TTM 19": {
+      "sent_at": "2026-12-20T17:55:15.774953+07:00",
+      "message_id": 1536,
+      "digits": "32961",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "3010",
+        "7787",
+        "7529",
+        "0849"
+      ],
+      "sample_size": 4,
+      "result": "3894",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-20:TAIWAN": {
+      "sent_at": "2026-12-20T19:20:14.991194+07:00",
+      "message_id": 1538,
+      "digits": "86405",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "7067",
+        "8324",
+        "3437",
+        "4191"
+      ],
+      "sample_size": 4,
+      "result": "8814",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-20:HONGKONG": {
+      "sent_at": "2026-12-20T19:25:13.177651+07:00",
+      "message_id": 1539,
+      "digits": "50734",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "8486",
+        "4391",
+        "8148",
+        "6695"
+      ],
+      "sample_size": 4
+    },
+    "2026-12-20:TTM 22": {
+      "sent_at": "2026-12-20T20:55:14.288497+07:00",
+      "message_id": 1540,
+      "digits": "13028",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "1055",
+        "9932",
+        "5694",
+        "0447"
+      ],
+      "sample_size": 4,
+      "result": "4883",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-20:TTM 23": {
+      "sent_at": "2026-12-20T21:55:21.452291+07:00",
+      "message_id": 1541,
+      "digits": "39017",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "0828",
+        "3954",
+        "6115",
+        "4221"
+      ],
+      "sample_size": 4,
+      "result": "6241",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    },
+    "2026-12-20:TTM 24": {
+      "sent_at": "2026-12-20T22:55:19.308569+07:00",
+      "message_id": 1542,
+      "digits": "34856",
+      "model": "hybrid-four-v2",
+      "inputs": [
+        "1203",
+        "7394",
+        "8057",
+        "2931"
+      ],
+      "sample_size": 4,
+      "result": "9261",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
+    }
+  }
+}
