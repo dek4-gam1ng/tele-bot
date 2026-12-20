@@ -183,6 +183,51 @@ def refresh(cache, name, today, dates):
     return [history[d] for d in dates if d in history]
 
 
+def weekly_hit_lines(entries):
+    groups = {"3D acak": [], "2D persis": [], "Tepat 2 dari 3": []}
+    for key, record in sorted(entries.items()):
+        evaluation = record.get("evaluation")
+        digits, result = record.get("digits"), record.get("result")
+        if not evaluation or not digits or not result:
+            continue
+        day, _, name = key.partition(":")
+        prefix = f"{date.fromisoformat(day):%d/%m} {name} | {digits} → {result}"
+        target = result[-3:]
+        if evaluation["3d"]:
+            groups["3D acak"].append(f"{prefix} | Kena {target}")
+        if evaluation["2d"]:
+            groups["2D persis"].append(f"{prefix} | Kena {result[-2:]}")
+        if evaluation["matched"] == 2:
+            remaining = Counter(digits)
+            matched, missing = [], []
+            for digit in target:
+                if remaining[digit]:
+                    matched.append(digit)
+                    remaining[digit] -= 1
+                else:
+                    missing.append(digit)
+            groups["Tepat 2 dari 3"].append(
+                f"{prefix} | Cocok {''.join(matched)} dari {target}, kurang {''.join(missing)}"
+            )
+
+    lines = []
+    for category, hits in groups.items():
+        if hits:
+            lines.extend(["", category, *hits])
+    return lines
+
+
+def report_messages(report, title, max_chars=3800):
+    message = ""
+    for line in report.split("\n"):
+        if len(message) + 1 + len(line) > max_chars:
+            yield message.rstrip()
+            message = title
+        message = f"{message}\n{line}" if message else line
+    if message:
+        yield message.rstrip()
+
+
 async def maintain(bot, now, state, sha):
     today = now.date()
     cache = state.setdefault("META:results", {})
@@ -232,6 +277,9 @@ async def maintain(bot, now, state, sha):
         f"Menunggu hasil: {waiting}\n"
         "Evaluasi otomatis saat ini mengecualikan Brunei, Japan, dan Magnum4D. Perubahan rumus perlu persetujuan."
     )
+    hit_lines = weekly_hit_lines(entries)
+    if hit_lines:
+        report += "\n" + "\n".join(hit_lines)
     path = f"history/{label}.json"
     archive = {"summary": report, "predictions": entries}
     old = github_state(path=path)
@@ -243,7 +291,9 @@ async def maintain(bot, now, state, sha):
             payload["sha"] = old["sha"]
         github_state("PUT", payload, path=path)
     if state.get("META:weekly") != label and (not waiting or today > end):
-        await admin(bot, report)
+        title = f"📊 {start:%d/%m} – {end-timedelta(days=1):%d/%m/%Y} WIB (lanjutan)"
+        for message in report_messages(report, title):
+            await admin(bot, message)
         state["META:weekly"] = label
         save_state(state, sha)
 
