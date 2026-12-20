@@ -268,18 +268,22 @@ async def maintain(bot, now, state, sha):
     scored = [v["evaluation"] for v in entries.values() if "evaluation" in v]
     waiting = sum(k.partition(":")[2] in sources.MARKETS and "evaluation" not in v
                   for k, v in entries.items())
+    last_day = end - timedelta(days=1)
+    title = f"📊 Rekap Mingguan | {start:%d/%m}–{last_day:%d/%m/%Y} WIB"
+    outside_evaluation = len(entries) - len(scored) - waiting
     report = (
-        f"📊 {start:%d/%m} – {end-timedelta(days=1):%d/%m/%Y} WIB\n"
-        f"Prediksi terkirim: {len(entries)} | Dinilai: {len(scored)}\n"
+        f"{title}\n\n"
+        f"Prediksi terkirim: {len(entries)}\n"
+        f"Sudah dinilai: {len(scored)}\n\n"
         f"3D acak: {sum(x['3d'] for x in scored)}\n"
         f"2D persis: {sum(x['2d'] for x in scored)}\n"
-        f"Tepat 2 dari 3: {sum(x['matched'] == 2 for x in scored)}\n"
-        f"Menunggu hasil: {waiting}\n"
-        "Evaluasi otomatis saat ini mengecualikan Brunei, Japan, dan Magnum4D. Perubahan rumus perlu persetujuan."
+        f"Tepat 2 dari 3: {sum(x['matched'] == 2 for x in scored)}\n\n"
+        f"Hasil undian belum terbaca: {waiting}\n"
+        f"Di luar evaluasi otomatis: {outside_evaluation}"
     )
     hit_lines = weekly_hit_lines(entries)
     if hit_lines:
-        report += "\n" + "\n".join(hit_lines)
+        report += "\n\nRincian angka yang cocok" + "\n" + "\n".join(hit_lines)
     path = f"history/{label}.json"
     archive = {"summary": report, "predictions": entries}
     old = github_state(path=path)
@@ -291,8 +295,7 @@ async def maintain(bot, now, state, sha):
             payload["sha"] = old["sha"]
         github_state("PUT", payload, path=path)
     if state.get("META:weekly") != label and (not waiting or today > end):
-        title = f"📊 {start:%d/%m} – {end-timedelta(days=1):%d/%m/%Y} WIB (lanjutan)"
-        for message in report_messages(report, title):
+        for message in report_messages(report, f"{title} (lanjutan)"):
             await admin(bot, message)
         state["META:weekly"] = label
         save_state(state, sha)
