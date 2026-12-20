@@ -93,7 +93,7 @@ def make_message(name: str, now: datetime, vip_url: str, digits: str = None) -> 
         parts.append(f"💤 OFF HARI INI: {' • '.join(off_today(now.weekday()))}")
     parts.append("🤞 SALAM JP PAUS & TETAP UPS!")
     if name in VIP_MARKETS:
-        parts.append(f"VIP · FB · X\n🔗 {vip_url}")
+        parts.append(f"Support Mbah di link bawah 👇\n🔗 {vip_url}")
     return "\n\n".join(parts)
 
 
