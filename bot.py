@@ -37,7 +37,6 @@ TIMES = [
 ]
 STATE_PATH = ".telegram-sent.json"
 CATCHUP_MINUTES = 15
-NAME_ALIASES = {}
 VIP_MARKETS = frozenset({"CAMBODIA", "SYDNEY", "SGP", "TAIWAN", "HONGKONG"})
 VIP_LINKS = (
     "https://mez.ink/mbahpola",
@@ -134,10 +133,6 @@ def read_state():
                 record.pop("result", None)
                 record.pop("evaluation", None)
         state[marker] = "itotodata-last4"
-    for key in list(state):
-        date, separator, name = key.partition(":")
-        if separator and name in NAME_ALIASES:
-            state.setdefault(f"{date}:{NAME_ALIASES[name]}", state[key])
     return state, result["sha"]
 
 
@@ -304,7 +299,6 @@ async def maintain(bot, now, state, sha):
 async def main():
     now = datetime.now(WIB)
     manual = os.getenv("MANUAL_NAME", "").strip().upper()
-    manual = NAME_ALIASES.get(manual, manual)
     if manual == "AUTO":
         manual = ""
     names = {name for _, _, name in TIMES}
