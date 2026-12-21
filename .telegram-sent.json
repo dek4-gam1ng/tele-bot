@@ -4131,5 +4131,13 @@
       "9240"
     ],
     "sample_size": 4
+  },
+  "2026-12-21:JAPAN": {
+    "sent_at": "2026-12-21T15:55:29.146991+07:00",
+    "message_id": 1550,
+    "digits": "50967",
+    "model": "pooled-last-three-v3",
+    "inputs": [],
+    "sample_size": 125
   }
 }
