@@ -179,7 +179,7 @@ def refresh(cache, name, today, dates):
 
 
 def weekly_hit_lines(entries):
-    groups = {"3D acak": [], "2D persis": [], "Tepat 2 dari 3": []}
+    groups = {"3D acak": [], "2D persis": []}
     for key, record in sorted(entries.items()):
         evaluation = record.get("evaluation")
         digits, result = record.get("digits"), record.get("result")
@@ -192,18 +192,6 @@ def weekly_hit_lines(entries):
             groups["3D acak"].append(f"{prefix} | Kena {target}")
         if evaluation["2d"]:
             groups["2D persis"].append(f"{prefix} | Kena {result[-2:]}")
-        if evaluation["matched"] == 2:
-            remaining = Counter(digits)
-            matched, missing = [], []
-            for digit in target:
-                if remaining[digit]:
-                    matched.append(digit)
-                    remaining[digit] -= 1
-                else:
-                    missing.append(digit)
-            groups["Tepat 2 dari 3"].append(
-                f"{prefix} | Cocok {''.join(matched)} dari {target}, kurang {''.join(missing)}"
-            )
 
     lines = []
     for category, hits in groups.items():
@@ -272,7 +260,7 @@ async def maintain(bot, now, state, sha):
         f"Sudah dinilai: {len(scored)}\n\n"
         f"3D acak: {sum(x['3d'] for x in scored)}\n"
         f"2D persis: {sum(x['2d'] for x in scored)}\n"
-        f"Tepat 2 dari 3: {sum(x['matched'] == 2 for x in scored)}\n\n"
+        "\n"
         f"Hasil undian belum terbaca: {waiting}\n"
         f"Di luar evaluasi otomatis: {outside_evaluation}"
     )
