@@ -4953,5 +4953,13 @@
       "2317"
     ],
     "sample_size": 4
+  },
+  "2026-12-24:JAPAN": {
+    "sent_at": "2026-12-24T15:55:14.137093+07:00",
+    "message_id": 1605,
+    "digits": "87072",
+    "model": "pooled-last-three-v3",
+    "inputs": [],
+    "sample_size": 125
   }
 }
