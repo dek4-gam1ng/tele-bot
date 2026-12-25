@@ -5217,5 +5217,13 @@
       "0752"
     ],
     "sample_size": 4
+  },
+  "2026-12-25:JAPAN": {
+    "sent_at": "2026-12-25T15:55:15.437013+07:00",
+    "message_id": 1620,
+    "digits": "15628",
+    "model": "pooled-last-three-v3",
+    "inputs": [],
+    "sample_size": 125
   }
 }
