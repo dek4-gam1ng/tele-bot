@@ -219,7 +219,7 @@ async def maintain(bot, now, state, sha):
     for name in sources.MARKETS:
         dates = hybrid.previous_dates(name, today, is_off)
         values = refresh(cache, name, today, dates)
-        if len(values) < 4 and name != "HONGKONG":
+        if len(values) < 4 and name not in {"HONGKONG", "PCSO"}:
             pending.append(name)
         cache[name] = {d: v for d, v in cache[name].items() if d >= cutoff}
     for key, record in state.items():
@@ -331,7 +331,7 @@ async def main():
                 dates = hybrid.previous_dates(name, planned.date(), is_off)
                 inputs = refresh(cache, name, now.date(), dates)
                 if len(inputs) < 4:
-                    if name == "HONGKONG":
+                    if name in {"HONGKONG", "PCSO"}:
                         print(f"{key}: hasil belum lengkap, kiriman ditahan.")
                         continue
                     alert_key = "META:alert:" + name
