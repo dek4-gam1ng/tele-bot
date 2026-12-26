@@ -5457,5 +5457,13 @@
       "0179"
     ],
     "sample_size": 4
+  },
+  "2026-12-26:JAPAN": {
+    "sent_at": "2026-12-26T15:55:18.536512+07:00",
+    "message_id": 1636,
+    "digits": "88700",
+    "model": "pooled-last-three-v3",
+    "inputs": [],
+    "sample_size": 125
   }
 }
