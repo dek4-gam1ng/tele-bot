@@ -1,5 +1,5 @@
 {
-  "summary": "📊 Rekap Mingguan | 21/12–27/12/2026 WIB\n\nPrediksi terkirim: 100\nSudah dinilai: 91\n\n3D acak: 4\n2D persis: 4\n\nHasil undian belum terbaca: 2\nDi luar evaluasi otomatis: 7\n\nRincian angka yang cocok\n\n3D acak\n21/12 BULLSEYE | 83027 → 1832 | Kena 832\n21/12 TTM 16 | 78152 → 0752 | Kena 752\n26/12 CHINA | 09647 → 4790 | Kena 790\n27/12 TTM 13 | 67830 → 1386 | Kena 386\n\n2D persis\n21/12 PCSO | 23059 → 8159 | Kena 59\n21/12 TTM 16 | 78152 → 0752 | Kena 52\n23/12 TTM 22 | 60752 → 3552 | Kena 52\n25/12 CAMBODIA | 15728 → 1628 | Kena 28",
+  "summary": "📊 Rekap Mingguan | 21/12–27/12/2026 WIB\n\nPrediksi terkirim: 100\nSudah dinilai: 93\n\n3D acak: 4\n2D persis: 4\n\nHasil undian belum terbaca: 0\nDi luar evaluasi otomatis: 7\n\nRincian angka yang cocok\n\n3D acak\n21/12 BULLSEYE | 83027 → 1832 | Kena 832\n21/12 TTM 16 | 78152 → 0752 | Kena 752\n26/12 CHINA | 09647 → 4790 | Kena 790\n27/12 TTM 13 | 67830 → 1386 | Kena 386\n\n2D persis\n21/12 PCSO | 23059 → 8159 | Kena 59\n21/12 TTM 16 | 78152 → 0752 | Kena 52\n23/12 TTM 22 | 60752 → 3552 | Kena 52\n25/12 CAMBODIA | 15728 → 1628 | Kena 28",
   "predictions": {
     "2026-12-21:CAMBODIA": {
       "sent_at": "2026-12-21T10:25:12.889870+07:00",
@@ -975,7 +975,13 @@
         "8159",
         "8721"
       ],
-      "sample_size": 4
+      "sample_size": 4,
+      "result": "9014",
+      "evaluation": {
+        "matched": 1,
+        "3d": false,
+        "2d": false
+      }
     },
     "2026-12-24:TAIWAN": {
       "sent_at": "2026-12-24T19:20:33.278705+07:00",
@@ -1753,7 +1759,13 @@
         "0539",
         "8510"
       ],
-      "sample_size": 4
+      "sample_size": 4,
+      "result": "4906",
+      "evaluation": {
+        "matched": 2,
+        "3d": false,
+        "2d": false
+      }
     },
     "2026-12-27:TTM 22": {
       "sent_at": "2026-12-27T20:55:35.057977+07:00",
