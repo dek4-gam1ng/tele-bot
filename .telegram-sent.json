@@ -6264,5 +6264,18 @@
     "model": "pooled-last-three-v3",
     "inputs": [],
     "sample_size": 125
+  },
+  "2026-12-29:TTM 19": {
+    "sent_at": "2026-12-29T17:55:17.437570+07:00",
+    "message_id": 1681,
+    "digits": "10592",
+    "model": "hybrid-four-v2",
+    "inputs": [
+      "6689",
+      "1111",
+      "3170",
+      "4837"
+    ],
+    "sample_size": 4
   }
 }
