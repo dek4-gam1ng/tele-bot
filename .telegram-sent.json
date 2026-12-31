@@ -6785,5 +6785,13 @@
       "8462"
     ],
     "sample_size": 4
+  },
+  "2026-12-31:JAPAN": {
+    "sent_at": "2026-12-31T15:55:37.319175+07:00",
+    "message_id": 1709,
+    "digits": "40029",
+    "model": "pooled-last-three-v3",
+    "inputs": [],
+    "sample_size": 125
   }
 }
