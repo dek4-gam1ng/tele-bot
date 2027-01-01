@@ -7069,5 +7069,19 @@
     "model": "pooled-last-three-v3",
     "inputs": [],
     "sample_size": 125
+  },
+  "2027-01-01:TTM 19": {
+    "sent_at": "2027-01-01T17:55:27.044038+07:00",
+    "message_id": 1725,
+    "digits": "53247",
+    "2d_format": "four-position-v1",
+    "model": "hybrid-four-v2",
+    "inputs": [
+      "9937",
+      "5979",
+      "6110",
+      "6689"
+    ],
+    "sample_size": 4
   }
 }
