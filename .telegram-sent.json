@@ -7060,5 +7060,14 @@
       "7908"
     ],
     "sample_size": 4
+  },
+  "2027-01-01:JAPAN": {
+    "sent_at": "2027-01-01T15:55:13.819934+07:00",
+    "message_id": 1724,
+    "digits": "98721",
+    "2d_format": "four-position-v1",
+    "model": "pooled-last-three-v3",
+    "inputs": [],
+    "sample_size": 125
   }
 }
