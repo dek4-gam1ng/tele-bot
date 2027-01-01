@@ -3,6 +3,7 @@ name: Prediksi Telegram
 on:
   schedule:
     - cron: '17 23 * * *'
+    - cron: '0 2 * * *'
     - cron: '3,13,23,33,43,53 2-16 * * *'
   push:
     branches: [main]
@@ -55,7 +56,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           HYBRID_ADMIN_CHAT_ID: ${{ secrets.HYBRID_ADMIN_CHAT_ID }}
-          REVIEW_ONLY: ${{ github.event_name == 'push' || github.event.schedule == '17 23 * * *' }}
+          REVIEW_ONLY: ${{ github.event_name == 'push' || contains(fromJSON('["17 23 * * *","0 2 * * *"]'), github.event.schedule) }}
           GH_TOKEN: ${{ github.token }}
           MANUAL_NAME: ${{ inputs.nama }}
         run: python bot.py
+

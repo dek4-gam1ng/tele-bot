@@ -47,7 +47,15 @@ def generate(results, rng=None):
     return "".join(picks)
 
 
-def score(bbfs, result):
+def score(bbfs, result, four_pairs=False):
     matched = sum((Counter(bbfs) & Counter(result[-3:])).values())
-    pairs = [bbfs[:2], bbfs[1:3], bbfs[3:]]
-    return {"matched": matched, "3d": matched == 3, "2d": result[-2:] in pairs}
+    if not four_pairs:
+        pairs = [bbfs[:2], bbfs[1:3], bbfs[3:]]
+        return {"matched": matched, "3d": matched == 3, "2d": result[-2:] in pairs}
+
+    hits = {
+        "depan": result[:2] == bbfs[:2],
+        "tengah": result[1:3] in (bbfs[1:3], bbfs[2:4]),
+        "belakang": result[-2:] == bbfs[3:5],
+    }
+    return {"matched": matched, "3d": matched == 3, "2d": any(hits.values()), "2d_positions": hits}

@@ -80,7 +80,7 @@ def make_message(name: str, now: datetime, vip_url: str, digits: str = None) -> 
 
     bbfs = " * ".join(digits)
     three_digit = " * ".join((digits[:3], digits[2:]))
-    two_digit = " * ".join((digits[:2], digits[1:3], digits[3:]))
+    two_digit = " * ".join((digits[:2], digits[1:3], digits[2:4], digits[3:]))
 
     parts = [
         f"🔮 {name} · {now:%d/%m}",
@@ -179,7 +179,7 @@ def refresh(cache, name, today, dates):
 
 
 def weekly_hit_lines(entries):
-    groups = {"3D acak": [], "2D persis": []}
+    groups = {"3D acak": [], "2D depan": [], "2D tengah": [], "2D belakang": [], "2D persis format lama": []}
     for key, record in sorted(entries.items()):
         evaluation = record.get("evaluation")
         digits, result = record.get("digits"), record.get("result")
@@ -187,17 +187,45 @@ def weekly_hit_lines(entries):
             continue
         day, _, name = key.partition(":")
         prefix = f"{date.fromisoformat(day):%d/%m} {name} | {digits} → {result}"
-        target = result[-3:]
         if evaluation["3d"]:
-            groups["3D acak"].append(f"{prefix} | Kena {target}")
-        if evaluation["2d"]:
-            groups["2D persis"].append(f"{prefix} | Kena {result[-2:]}")
+            groups["3D acak"].append(f"{prefix} | Kena {result[-3:]}")
+        positions = evaluation.get("2d_positions")
+        if positions is None:
+            if evaluation["2d"]:
+                groups["2D persis format lama"].append(f"{prefix} | Kena {result[-2:]}")
+        else:
+            for label, pair in (("depan", result[:2]), ("tengah", result[1:3]), ("belakang", result[-2:])):
+                if positions[label]:
+                    groups[f"2D {label}"].append(f"{prefix} | Kena {pair}")
 
     lines = []
     for category, hits in groups.items():
         if hits:
             lines.extend(["", category, *hits])
     return lines
+
+
+def make_report(entries, title):
+    scored = [v["evaluation"] for v in entries.values() if "evaluation" in v]
+    waiting = sum(k.partition(":")[2] in sources.MARKETS and "evaluation" not in v
+                  for k, v in entries.items())
+    outside_evaluation = len(entries) - len(scored) - waiting
+    report = (
+        f"{title}\n\n"
+        f"Prediksi terkirim: {len(entries)}\n"
+        f"Sudah dinilai: {len(scored)}\n\n"
+        f"3D acak: {sum(x['3d'] for x in scored)}\n"
+        f"2D depan: {sum(x.get('2d_positions', {}).get('depan', False) for x in scored)}\n"
+        f"2D tengah: {sum(x.get('2d_positions', {}).get('tengah', False) for x in scored)}\n"
+        f"2D belakang: {sum(x.get('2d_positions', {}).get('belakang', False) for x in scored)}\n"
+        f"2D persis format lama: {sum(x['2d'] for x in scored if '2d_positions' not in x)}\n\n"
+        f"Hasil undian belum terbaca: {waiting}\n"
+        f"Di luar evaluasi otomatis: {outside_evaluation}"
+    )
+    hit_lines = weekly_hit_lines(entries)
+    if hit_lines:
+        report += "\n\nRincian angka yang cocok\n" + "\n".join(hit_lines)
+    return report, waiting
 
 
 def report_messages(report, title, max_chars=3800):
@@ -232,13 +260,52 @@ async def maintain(bot, now, state, sha):
         result = cache[name].get(result_day)
         if result:
             record["result"] = result
-            record["evaluation"] = hybrid.score(record["digits"], result)
+            record["evaluation"] = hybrid.score(
+                record["digits"], result, record.get("2d_format") == "four-position-v1"
+            )
     state["META:last_review"] = today.isoformat()
     if pending and state.get("META:review_alert") != today.isoformat():
         await admin(bot, "⚠️ Data belum lengkap, akan dicek ulang sebelum pengiriman: " + ", ".join(pending))
         state["META:review_alert"] = today.isoformat()
     save_state(state, sha)
     state, sha = read_state()
+
+    # Keep incomplete daily reports pending for the following morning.
+    previous_day = (today - timedelta(days=1)).isoformat()
+    if now.hour == 9:
+        pending_days = state.setdefault("META:daily_pending", [])
+        if state.get("META:daily_last_considered") != previous_day:
+            pending_days.append(previous_day)
+            state["META:daily_last_considered"] = previous_day
+        for report_day in list(pending_days):
+            daily_entries = {k: v for k, v in state.items()
+                             if k.startswith(report_day + ":") and isinstance(v, dict)}
+            for key, record in daily_entries.items():
+                name = key.partition(":")[2]
+                if name not in sources.MARKETS or record.get("evaluation") or not record.get("digits"):
+                    continue
+                result_day = hybrid.draw_date(name, date.fromisoformat(report_day)).isoformat()
+                values = refresh(state.setdefault("META:results", {}), name, today, [result_day])
+                if values:
+                    record["result"] = values[0]
+                    record["evaluation"] = hybrid.score(
+                        record["digits"], values[0], record.get("2d_format") == "four-position-v1"
+                    )
+            if not daily_entries:
+                pending_days.remove(report_day)
+                continue
+            daily_title = f"📊 Rekap Harian | {date.fromisoformat(report_day):%d/%m/%Y} WIB"
+            daily_report, daily_waiting = make_report(daily_entries, daily_title)
+            if daily_waiting:
+                continue
+            for message in report_messages(daily_report, f"{daily_title} (lanjutan)"):
+                await admin(bot, message)
+            pending_days.remove(report_day)
+            save_state(state, sha)
+            state, sha = read_state()
+            pending_days = state.setdefault("META:daily_pending", [])
+        save_state(state, sha)
+        state, sha = read_state()
 
     # Archive each completed prediction week. Rebuild while results are pending.
     end = today - timedelta(days=today.weekday())
@@ -248,25 +315,9 @@ async def maintain(bot, now, state, sha):
                if label <= k[:10] < end.isoformat() and isinstance(v, dict)}
     if not entries:
         return
-    scored = [v["evaluation"] for v in entries.values() if "evaluation" in v]
-    waiting = sum(k.partition(":")[2] in sources.MARKETS and "evaluation" not in v
-                  for k, v in entries.items())
     last_day = end - timedelta(days=1)
     title = f"📊 Rekap Mingguan | {start:%d/%m}–{last_day:%d/%m/%Y} WIB"
-    outside_evaluation = len(entries) - len(scored) - waiting
-    report = (
-        f"{title}\n\n"
-        f"Prediksi terkirim: {len(entries)}\n"
-        f"Sudah dinilai: {len(scored)}\n\n"
-        f"3D acak: {sum(x['3d'] for x in scored)}\n"
-        f"2D persis: {sum(x['2d'] for x in scored)}\n"
-        "\n"
-        f"Hasil undian belum terbaca: {waiting}\n"
-        f"Di luar evaluasi otomatis: {outside_evaluation}"
-    )
-    hit_lines = weekly_hit_lines(entries)
-    if hit_lines:
-        report += "\n\nRincian angka yang cocok" + "\n" + "\n".join(hit_lines)
+    report, waiting = make_report(entries, title)
     path = f"history/{label}.json"
     archive = {"summary": report, "predictions": entries}
     old = github_state(path=path)
@@ -355,6 +406,7 @@ async def main():
                 "sent_at": datetime.now(WIB).isoformat(),
                 "message_id": sent.message_id,
                 "digits": digits,
+                "2d_format": "four-position-v1",
                 "model": hybrid.VERSION if inputs else MODEL_VERSION,
                 "inputs": inputs,
                 "sample_size": len(inputs) or len(HISTORICAL_RESULTS),
@@ -372,6 +424,11 @@ async def main():
             if now.hour >= 6 and state.get("META:last_review") != now.date().isoformat():
                 await maintain(bot, now, state, sha)
                 return
+            previous_day = (now.date() - timedelta(days=1)).isoformat()
+            if now.hour == 9 and (state.get("META:daily_pending") or
+                                  state.get("META:daily_last_considered") != previous_day):
+                await maintain(bot, now, state, sha)
+                return
             for h, m, name in TIMES:
                 minutes = (now.replace(hour=h, minute=m, second=0, microsecond=0) - now).total_seconds()/60
                 if name in sources.MARKETS and 0 < minutes <= 30 and not is_off(name, now.weekday()):
@@ -383,3 +440,4 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+
