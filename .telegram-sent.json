@@ -7372,5 +7372,14 @@
       "4833"
     ],
     "sample_size": 4
+  },
+  "2027-01-02:JAPAN": {
+    "sent_at": "2027-01-02T15:55:23.510047+07:00",
+    "message_id": 1738,
+    "digits": "15257",
+    "2d_format": "four-position-v1",
+    "model": "pooled-last-three-v3",
+    "inputs": [],
+    "sample_size": 125
   }
 }
