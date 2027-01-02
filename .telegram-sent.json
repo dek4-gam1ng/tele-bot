@@ -7466,5 +7466,19 @@
       "5966"
     ],
     "sample_size": 4
+  },
+  "2027-01-02:TTM 24": {
+    "sent_at": "2027-01-02T22:55:13.805931+07:00",
+    "message_id": 1745,
+    "digits": "02958",
+    "2d_format": "four-position-v1",
+    "model": "hybrid-four-v2",
+    "inputs": [
+      "1360",
+      "1070",
+      "1506",
+      "9317"
+    ],
+    "sample_size": 4
   }
 }
