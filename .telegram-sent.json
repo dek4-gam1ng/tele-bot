@@ -7396,5 +7396,19 @@
       "6110"
     ],
     "sample_size": 4
+  },
+  "2027-01-02:PCSO": {
+    "sent_at": "2027-01-02T18:45:36.099536+07:00",
+    "message_id": 1740,
+    "digits": "09267",
+    "2d_format": "four-position-v1",
+    "model": "hybrid-four-v2",
+    "inputs": [
+      "1519",
+      "1649",
+      "5549",
+      "9542"
+    ],
+    "sample_size": 4
   }
 }
