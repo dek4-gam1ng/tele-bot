@@ -7344,5 +7344,19 @@
       "0762"
     ],
     "sample_size": 4
+  },
+  "2027-01-02:CHINA": {
+    "sent_at": "2027-01-02T14:00:10.228095+07:00",
+    "message_id": 1736,
+    "digits": "89250",
+    "2d_format": "four-position-v1",
+    "model": "hybrid-four-v2",
+    "inputs": [
+      "6083",
+      "6207",
+      "7446",
+      "1316"
+    ],
+    "sample_size": 4
   }
 }
