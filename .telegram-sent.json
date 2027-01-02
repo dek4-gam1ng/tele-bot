@@ -7382,5 +7382,19 @@
     "inputs": [],
     "sample_size": 125
   },
-  "META:alert:SGP": "2027-01-02:SGP"
+  "META:alert:SGP": "2027-01-02:SGP",
+  "2027-01-02:TTM 19": {
+    "sent_at": "2027-01-02T17:55:11.240975+07:00",
+    "message_id": 1739,
+    "digits": "83294",
+    "2d_format": "four-position-v1",
+    "model": "hybrid-four-v2",
+    "inputs": [
+      "3284",
+      "9937",
+      "5979",
+      "6110"
+    ],
+    "sample_size": 4
+  }
 }
