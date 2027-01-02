@@ -7381,5 +7381,6 @@
     "model": "pooled-last-three-v3",
     "inputs": [],
     "sample_size": 125
-  }
+  },
+  "META:alert:SGP": "2027-01-02:SGP"
 }
